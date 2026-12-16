@@ -205,9 +205,9 @@ export function Tip({ step, title, children, onNext, onSkip, next = 'Next' }: { 
 const I = {
   home: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M3 9.2 10 3l7 6.2V17a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg>,
   markets: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><rect x="3" y="10" width="4" height="7" rx="1" fill="currentColor" /><rect x="8" y="5" width="4" height="12" rx="1" fill="currentColor" /><rect x="13" y="8" width="4" height="9" rx="1" fill="currentColor" /></svg>,
-  trade: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="8" fill="currentColor" /><path d="M6 8.3h7.5l-2-2M14 11.7H6.5l2 2" stroke="#212C4D" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-  earn: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="8" fill="currentColor" /><path d="m5.5 12.5 3-3 2 2 4-4.2M11.5 7.3h3v3" stroke="#212C4D" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-  assets: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5V7H5.5a.5.5 0 0 0 0 1H17a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A2.5 2.5 0 0 1 3 14.5z" fill="currentColor" /><circle cx="14.2" cy="12.4" r="1.2" fill="#212C4D" /></svg>,
+  trade: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="8" fill="currentColor" /><path d="M6 8.3h7.5l-2-2M14 11.7H6.5l2 2" stroke="var(--tab-bg)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  earn: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="8" fill="currentColor" /><path d="m5.5 12.5 3-3 2 2 4-4.2M11.5 7.3h3v3" stroke="var(--tab-bg)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  assets: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5V7H5.5a.5.5 0 0 0 0 1H17a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A2.5 2.5 0 0 1 3 14.5z" fill="currentColor" /><circle cx="14.2" cy="12.4" r="1.2" fill="var(--tab-bg)" /></svg>,
 }
 const TABS = [
   { id: 'home', label: 'Main', Icon: I.home },
@@ -222,7 +222,7 @@ export function TabBar({ active, onChange }: { active: string; onChange: (t: (ty
       {TABS.map(({ id, label, Icon }) => {
         const on = active === id
         return (
-          <button key={id} onClick={() => onChange(id)} aria-current={on ? 'page' : undefined} aria-label={label}
+          <button key={id} onClick={() => onChange(id)} aria-current={on ? 'page' : undefined} aria-label={label} style={{ ['--tab-bg' as string]: on ? '#EEF2FF' : '#212C4D' }}
             className={cx('flex h-[50px] items-center justify-center gap-2 rounded-full transition', on ? 'bg-ink px-5 text-bg' : 'w-12 text-muted hover:text-ink')}>
             <Icon />
             {on && <span className="text-[14px] font-semibold">{label}</span>}
