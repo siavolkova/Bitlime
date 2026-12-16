@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Check as CheckIcon, ChevronLeft, ChartColumn, CircleDollarSign, House, TrendingUp, Wallet, X } from 'lucide-react'
+import { Check as CheckIcon, ChevronLeft, X } from 'lucide-react'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 import { candles as mkCandles, fmt, series } from '../lib/data'
 
@@ -10,21 +10,16 @@ const iconFor = (sym: string) => (MARKS.has(sym.toLowerCase()) ? `./coins/${sym.
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
 /* ---------- Logo ---------- */
-export function LogoMark({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <circle cx="16" cy="16" r="15" fill="#D5F24D" />
-      <path d="M16 1v10M16 21v10M3 8.5l8.7 5M20.3 18.5L29 23.5" stroke="#0C1020" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="3.2" fill="#0C1020" />
-    </svg>
-  )
+export function LogoMark({ size = 24 }: { size?: number }) {
+  // Exported from the Figma header
+  return <img src="./logo-mark.webp" alt="" width={size} height={size} className="shrink-0" />
 }
 
 /* ---------- Status bar ---------- */
 export function StatusBar() {
   // Drawn only inside the desktop phone frame; on a real phone the system bar is there
   return (
-    <div className="hidden h-11 shrink-0 items-center justify-between px-7 pt-1 text-[15px] font-semibold md:flex">
+    <div className="hidden h-[55px] shrink-0 items-center justify-between px-8 pt-1 text-[16px] font-semibold md:flex">
       <span className="tnum">9:41</span>
       <span className="flex items-center gap-1.5" aria-hidden>
         <svg width="18" height="11" viewBox="0 0 18 11"><g fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="5" y="5" width="3" height="6" rx="1" /><rect x="10" y="2.5" width="3" height="8.5" rx="1" /><rect x="15" y="0" width="3" height="11" rx="1" /></g></svg>
@@ -147,7 +142,7 @@ export function RiskBadge() {
 /* ---------- Check circle ---------- */
 export function CheckCircle({ on }: { on: boolean }) {
   return (
-    <span className={cx('grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition', on ? 'border-lime bg-lime text-bg' : 'border-faint')}>
+    <span className={cx('grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full border-2 transition', on ? 'border-lime bg-lime text-bg' : 'border-muted/70')}>
       {on && <CheckIcon size={14} strokeWidth={3} />}
     </span>
   )
@@ -206,22 +201,30 @@ export function Tip({ step, title, children, onNext, onSkip, next = 'Next' }: { 
 }
 
 /* ---------- Tab bar (floating capsule) ---------- */
+// Filled tab icons, drawn after the Figma tab bar
+const I = {
+  home: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M3 9.2 10 3l7 6.2V17a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z" fill="currentColor" /></svg>,
+  markets: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><rect x="3" y="10" width="4" height="7" rx="1" fill="currentColor" /><rect x="8" y="5" width="4" height="12" rx="1" fill="currentColor" /><rect x="13" y="8" width="4" height="9" rx="1" fill="currentColor" /></svg>,
+  trade: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="8" fill="currentColor" /><path d="M6 8.3h7.5l-2-2M14 11.7H6.5l2 2" stroke="#212C4D" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  earn: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="10" cy="10" r="8" fill="currentColor" /><path d="m5.5 12.5 3-3 2 2 4-4.2M11.5 7.3h3v3" stroke="#212C4D" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  assets: () => <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5V7H5.5a.5.5 0 0 0 0 1H17a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A2.5 2.5 0 0 1 3 14.5z" fill="currentColor" /><circle cx="14.2" cy="12.4" r="1.2" fill="#212C4D" /></svg>,
+}
 const TABS = [
-  { id: 'home', label: 'Main', Icon: House },
-  { id: 'markets', label: 'Markets', Icon: ChartColumn },
-  { id: 'trade', label: 'Trade', Icon: CircleDollarSign },
-  { id: 'earn', label: 'Earn', Icon: TrendingUp },
-  { id: 'assets', label: 'Assets', Icon: Wallet },
+  { id: 'home', label: 'Main', Icon: I.home },
+  { id: 'markets', label: 'Markets', Icon: I.markets },
+  { id: 'trade', label: 'Trade', Icon: I.trade },
+  { id: 'earn', label: 'Earn', Icon: I.earn },
+  { id: 'assets', label: 'Assets', Icon: I.assets },
 ] as const
 export function TabBar({ active, onChange }: { active: string; onChange: (t: (typeof TABS)[number]['id']) => void }) {
   return (
-    <nav aria-label="Main" className="absolute inset-x-4 bottom-6 z-30 flex items-center justify-between rounded-full bg-elevated/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,.45)] backdrop-blur">
+    <nav aria-label="Main" className="absolute inset-x-5 bottom-[29px] z-30 flex h-16 items-center justify-between rounded-full bg-elevated/95 p-[7px] shadow-[0_12px_40px_rgba(0,0,0,.45)] backdrop-blur">
       {TABS.map(({ id, label, Icon }) => {
         const on = active === id
         return (
           <button key={id} onClick={() => onChange(id)} aria-current={on ? 'page' : undefined} aria-label={label}
-            className={cx('flex h-12 items-center justify-center gap-2 rounded-full transition', on ? 'bg-ink px-4 text-bg' : 'w-12 text-muted hover:text-ink')}>
-            <Icon size={20} />
+            className={cx('flex h-[50px] items-center justify-center gap-2 rounded-full transition', on ? 'bg-ink px-5 text-bg' : 'w-12 text-muted hover:text-ink')}>
+            <Icon />
             {on && <span className="text-[14px] font-semibold">{label}</span>}
           </button>
         )

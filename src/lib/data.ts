@@ -34,6 +34,8 @@ export const coin = (sym: string) => COINS.find((c) => c.sym === sym)!
 
 // Beginner-safe starter pairs (no memecoins by default)
 export const STARTER = ['BTC', 'SOL', '0G', '1000CHEEMS', 'ADA', 'AAVE']
+// Quotes exactly as on the Starter pairs screen in Figma
+export const STARTER_QUOTE: Record<string, [string, number]> = { BTC: ['100,965.0', 0.66], SOL: ['208.081', 1.06], '0G': ['3.842', -0.16], '1000CHEEMS': ['0.0415', 3.42], ADA: ['0.8315', 2.18], AAVE: ['372.362', 0.16] }
 
 export type Network = { id: string; name: string; fee: string; min: string; arrival: string; conf: number; recommended?: boolean }
 

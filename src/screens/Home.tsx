@@ -1,15 +1,15 @@
-import { ChevronRight, GraduationCap, Gift, LayoutGrid, Lock, Newspaper, Search, Sparkles, User, Wallet, TrendingUp, Eye, EyeOff, PlayCircle, Triangle } from 'lucide-react'
+import { ChevronRight, GraduationCap, Gift, LayoutGrid, Lock, Newspaper, Search, Sparkles, User, Wallet, TrendingUp, Eye, EyeOff, PlusCircle, Triangle } from 'lucide-react'
 import { useState } from 'react'
-import { coin, COINS, fmt, fmtPrice, STARTER } from '../lib/data'
+import { coin, COINS, fmt, fmtPrice, STARTER, STARTER_QUOTE } from '../lib/data'
 import { spotUsd, useStore } from '../lib/store'
-import { Button, Card, Change, Chips, CheckCircle, CoinIcon, IconButton, LogoMark, RiskBadge, Segmented, cx } from '../ui'
+import { Button, Card, Change, CheckCircle, CoinIcon, IconButton, LogoMark, RiskBadge, cx } from '../ui'
 
 function Header() {
   return (
-    <div className="flex h-16 items-center justify-between px-5">
-      <IconButton label="Profile"><User size={18} fill="currentColor" /></IconButton>
-      <div className="flex items-center gap-2 text-[22px] font-semibold tracking-tight"><LogoMark size={26} />Bitlime</div>
-      <div className="flex gap-2"><IconButton label="Search"><Search size={18} strokeWidth={2.6} /></IconButton><IconButton label="Menu"><LayoutGrid size={17} fill="currentColor" /></IconButton></div>
+    <div className="flex h-14 items-center justify-between px-5">
+      <IconButton label="Profile" className="!h-[38px] !w-[38px]"><User size={17} fill="currentColor" /></IconButton>
+      <div className="flex items-center gap-2 text-[24px] font-semibold tracking-tight"><LogoMark size={24} />Bitlime</div>
+      <div className="flex gap-2"><IconButton label="Search" className="!h-[38px] !w-[38px]"><Search size={17} strokeWidth={2.6} /></IconButton><IconButton label="Menu" className="!h-[38px] !w-[38px]"><LayoutGrid size={16} fill="currentColor" /></IconButton></div>
     </div>
   )
 }
@@ -28,50 +28,58 @@ function GuestHome() {
   const [mkt, setMkt] = useState<'spot' | 'deriv'>('spot')
   const [picked, setPicked] = useState<string[]>(s.favorites)
   const list = tab === 'Favorites' ? STARTER : tab === 'Popular' ? ['BTC', 'ETH', 'SOL', 'CAT', 'TAO', 'PUMP'] : tab === 'New' ? ['0G', 'ORDI', 'TAC'] : ['BTC', 'ETH', 'SOL', 'TON']
+  // Spacing measured from the Figma export (390 × 1268): card 304 high, rows 58 high, 7 apart
   return (
     <div className="pb-32">
       <Header />
       <div className="px-5">
-        <div className={cx(BALANCE, 'p-5')}>
-          <div className="flex items-center justify-between text-[13px] text-muted"><span className="flex items-center gap-1.5">Overall balance <Lock size={13} fill="currentColor" /></span><span className="rounded-full bg-white/8 px-2.5 py-1 text-[12px] font-medium text-ink">USD</span></div>
-          <div className="tnum mt-3 text-[40px] leading-none font-semibold text-ink/80 blur-[5px] select-none" aria-label="Balance locked until sign-up">1,000.00 <span className="text-[20px]">$</span></div>
-          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#121A36] p-3">
+        <div className={cx(BALANCE, 'mt-6 px-5 pt-6 pb-[15px]')}>
+          <div className="flex h-[18px] items-center justify-between text-[14px] leading-[18px] text-muted"><span className="flex items-center gap-1.5">Overall balance <Lock size={12} fill="currentColor" /></span><span className="flex h-6 w-11 items-center justify-center rounded-full bg-white/8 text-[13px] font-medium text-ink">USD</span></div>
+          <div className="tnum mt-5 h-[46px] text-[46px] leading-[46px] font-semibold text-ink/80 blur-[5px] select-none" aria-label="Balance locked until sign-up">1,000.00 <span className="text-[22px]">$</span></div>
+          <div className="mt-[19px] flex h-[58px] items-center gap-3 rounded-2xl bg-[#121A36] px-[13px]">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-bg"><Sparkles size={15} fill="currentColor" /></span>
-            <div><div className="text-[15px] font-medium">Up to 1,000 USDT in rewards</div><div className="text-[12px] text-muted">Sign up and verify · conditions apply</div></div>
+            <div><div className="text-[15px] leading-[18px] font-medium">Up to 1,000 USDT in rewards</div><div className="text-[13px] leading-[16px] text-muted">Sign up and verify · conditions apply</div></div>
           </div>
-          <Button block className="mt-4" onClick={() => d({ t: 'push', r: { name: 'signup' } })}>Registration</Button>
-          <button className="mx-auto mt-3.5 flex items-center gap-2 text-[15px] font-medium text-ink/90 hover:text-ink" onClick={() => { d({ t: 'demo', on: true }); d({ t: 'tab', tab: 'trade' }) }}>
-            <PlayCircle size={17} fill="#EEF2FF" stroke="#0C1020" /> or try Demo trading
+          <Button block className="mt-3 !h-14 !text-[16px]" onClick={() => d({ t: 'push', r: { name: 'signup' } })}>Registration</Button>
+          <button className="mx-auto mt-[13px] flex h-[21px] items-center gap-2 text-[15px] font-medium text-ink/90 hover:text-ink" onClick={() => { d({ t: 'demo', on: true }); d({ t: 'tab', tab: 'trade' }) }}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><circle cx="8" cy="8" r="8" fill="#EEF2FF" /><path d="M6.4 5.2v5.6L11 8z" fill="#0C1020" /></svg> or try Demo trading
           </button>
         </div>
 
-        <button className="mt-4 flex w-full items-center gap-2 rounded-full bg-surface px-3 py-2 text-left text-[13px]">
-          <span className="flex items-center gap-1 rounded-full bg-elevated px-2 py-0.5 text-[11px] font-semibold text-ink"><Newspaper size={12} className="text-lime" />News</span>
+        <button className="mt-8 flex h-[35px] w-full items-center gap-2 rounded-full bg-surface pr-4 pl-1 text-left text-[13px]">
+          <span className="flex h-7 items-center gap-1 rounded-full bg-elevated px-2.5 text-[12px] font-semibold text-ink"><Newspaper size={12} className="text-lime" />News</span>
           <span className="truncate">Bitcoin (BTC) dips below 101,000 USDT…</span><span className="ml-auto shrink-0 text-[12px] text-faint">Jul 18</span>
         </button>
 
-        <div className="mt-6 flex items-center justify-between gap-3">
-          <div><h2 className="text-[22px] font-medium">Starter pairs</h2><p className="text-[13px] text-muted">Pick pairs for your favorites</p></div>
-          <Segmented size="sm" tone="dark" value={mkt} onChange={setMkt} options={[{ v: 'spot', label: 'Spot' }, { v: 'deriv', label: 'Derivative' }]} />
+        <div className="mt-[14px] flex items-start justify-between gap-3">
+          <div><h2 className="text-[20px] leading-6 font-semibold">Starter pairs</h2><p className="mt-[7px] text-[13px] leading-4 text-muted">Pick pairs for your favorites</p></div>
+          <div className="mt-1 flex h-[39px] w-[146px] gap-0.5 rounded-full bg-surface p-[3px]">
+            {(['spot', 'deriv'] as const).map((k) => <button key={k} onClick={() => setMkt(k)} className={cx('flex-1 rounded-full text-[13px] font-medium', mkt === k ? 'bg-elevated text-ink' : 'text-muted')}>{k === 'spot' ? 'Spot' : 'Derivative'}</button>)}
+          </div>
         </div>
-        <div className="mt-3"><Chips value={tab} onChange={setTab} options={['Favorites', 'Popular', 'New', 'Active coins']} /></div>
-        <div className="mt-3 space-y-2">
+        <div className="no-scrollbar -mx-5 mt-[13px] flex gap-2 overflow-x-auto px-5">
+          {(['Favorites', 'Popular', 'New', 'Active coins'] as const).map((o) => (
+            <button key={o} onClick={() => setTab(o)} className={cx('h-[34px] shrink-0 rounded-full px-[14px] text-[14px] font-medium', o === tab ? 'bg-ink text-bg' : 'bg-surface text-muted')}>{o}</button>
+          ))}
+        </div>
+        <div className="mt-[14px] space-y-[7px]">
           {list.map((sym) => {
             const c = coin(sym), on = picked.includes(sym)
             return (
               <button key={sym} onClick={() => setPicked(on ? picked.filter((x) => x !== sym) : [...picked, sym])} aria-pressed={on}
-                className={cx('flex w-full items-center gap-3 rounded-full bg-surface py-3 pr-3.5 pl-3 text-left ring-1 transition', on ? 'ring-lime/45' : 'ring-lime/20')}>
+                className={cx('flex h-[58px] w-full items-center gap-3 rounded-full bg-surface pr-[14px] pl-[11px] text-left ring-1 ring-inset transition', on ? 'ring-lime/45' : 'ring-lime/25')}>
                 <CoinIcon sym={c.sym} color={c.color} size={32} />
-                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden whitespace-nowrap"><span className="truncate text-[15px] font-medium">{c.sym}</span>{c.risk && <RiskBadge />}<span className="text-[12px] text-faint">/ USDT</span></div>
-                <div className="text-right"><div className="tnum text-[15px] font-medium">{fmtPrice(c.price)}</div><Change v={c.change} /></div>
+                <div className="flex min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap"><span className="shrink-0 text-[16px] font-semibold">{c.sym}</span>{c.risk && <span className="ml-2 shrink-0"><RiskBadge /></span>}<span className="ml-1 min-w-0 truncate text-[12px] text-faint">/ USDT</span></div>
+                <div className="mr-px text-right"><div className="tnum text-[14px] leading-[18px] font-medium">{STARTER_QUOTE[sym]?.[0] ?? fmtPrice(c.price)}</div><div className="leading-4 [&>span]:text-[11px]"><Change v={STARTER_QUOTE[sym]?.[1] ?? c.change} /></div></div>
                 <CheckCircle on={on} />
               </button>
             )
           })}
         </div>
-        <Button block className="mt-4" disabled={!picked.length} onClick={() => { picked.forEach((p) => !s.favorites.includes(p) && d({ t: 'fav', sym: p })); d({ t: 'toast', msg: `${picked.length} pairs in favorites` }) }}>
+        <Button block className="mt-8 !h-14 !text-[16px]" disabled={!picked.length} onClick={() => { picked.forEach((p) => !s.favorites.includes(p) && d({ t: 'fav', sym: p })); d({ t: 'toast', msg: `${picked.length} pairs in favorites` }) }}>
           Add {picked.length} to favorites
         </Button>
+        <Button block variant="secondary" className="mt-[11px] !h-[54px] !text-[16px]" onClick={() => setTab('Popular')}><PlusCircle size={18} fill="#EEF2FF" stroke="#19203B" />Add other trading pairs</Button>
       </div>
     </div>
   )

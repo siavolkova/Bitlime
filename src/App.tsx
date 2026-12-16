@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
 import { StoreProvider, useStore, type Route, type Tab } from './lib/store'
-import { StatusBar, TabBar, Toast, cx } from './ui'
+import { LogoMark, StatusBar, TabBar, Toast, cx } from './ui'
 import { Home } from './screens/Home'
 import { SignUp, VerifyDoc, VerifyIntro, VerifyReview } from './screens/Onboarding'
 import { Address, Credited, Method, SelectCoin } from './screens/Deposit'
@@ -68,7 +69,7 @@ function Guide() {
   ]
   return (
     <aside className="max-w-[340px] text-ink">
-      <div className="flex items-center gap-2 text-[15px] font-bold"><span className="grid h-7 w-7 place-items-center rounded-full bg-lime text-bg">+</span>Bitlime</div>
+      <div className="flex items-center gap-2 text-[17px] font-semibold"><LogoMark size={26} />Bitlime</div>
       <h1 className="mt-6 text-[40px] leading-[1.02] font-semibold tracking-tight">Easy to start.<br /><span className="text-lime">Nothing left out.</span></h1>
       <p className="mt-4 text-[15px] leading-relaxed text-muted">Interactive prototype of a crypto app for first-time investors. Walk the beginner path from the first screen to the first trade.</p>
       <ol className="mt-7 space-y-3">
@@ -90,13 +91,26 @@ function Guide() {
   )
 }
 
+// The phone is drawn at real size (390 × 844) and scaled down to fit shorter laptop screens
+function useFit() {
+  const calc = () => Math.min(1, (window.innerHeight - 48) / 844, (window.innerWidth - 32) / 390)
+  const [k, setK] = useState(calc)
+  useEffect(() => { const on = () => setK(calc()); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on) }, [])
+  return k
+}
+
 export default function App() {
+  const k = useFit()
   return (
     <StoreProvider>
-      <div className="min-h-full bg-[radial-gradient(900px_600px_at_80%_10%,rgba(43,80,230,.28),transparent_60%),radial-gradient(700px_500px_at_10%_90%,rgba(213,242,77,.07),transparent_60%)] md:flex md:items-center md:justify-center md:gap-20 md:p-8">
+      <div className="min-h-full bg-[radial-gradient(900px_600px_at_80%_10%,rgba(43,80,230,.28),transparent_60%),radial-gradient(700px_500px_at_10%_90%,rgba(213,242,77,.07),transparent_60%)] md:flex md:h-full md:items-center md:justify-center md:gap-16 md:p-6">
         <div className="hidden md:block"><Guide /></div>
-        <div className="h-[100dvh] md:h-[844px] md:w-[390px] md:shrink-0 md:overflow-hidden md:rounded-[54px] md:shadow-[0_0_0_10px_#1b1f2c,0_0_0_11px_#3a4152,0_40px_120px_rgba(0,0,0,.6)]">
-          <Phone />
+        <div className="h-[100dvh] md:h-auto md:shrink-0" style={{ ['--k' as string]: k }}>
+          <div className="h-full md:h-[calc(844px*var(--k))] md:w-[calc(390px*var(--k))]">
+            <div className="phone h-full md:h-[844px] md:w-[390px] md:origin-top-left md:scale-[var(--k)] md:overflow-hidden md:rounded-[54px] md:shadow-[0_0_0_10px_#1b1f2c,0_0_0_11px_#3a4152,0_40px_120px_rgba(0,0,0,.6)]">
+              <Phone />
+            </div>
+          </div>
         </div>
       </div>
     </StoreProvider>
