@@ -3,7 +3,22 @@ import { Check as CheckIcon, ChevronLeft, ChartColumn, CircleDollarSign, House, 
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 import { candles as mkCandles, fmt, series } from '../lib/data'
 
+// Coin marks from the CC0 cryptocurrency-icons set; coins without a mark get a letter badge
+const ICONS = import.meta.glob('../../node_modules/cryptocurrency-icons/svg/color/{btc,eth,sol,usdc,usdt,ada,dot,bnb}.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+const iconFor = (sym: string) => Object.entries(ICONS).find(([k]) => k.endsWith(`/${sym.toLowerCase()}.svg`))?.[1]
+
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
+
+/* ---------- Logo ---------- */
+export function LogoMark({ size = 28 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
+      <circle cx="16" cy="16" r="15" fill="#D5F24D" />
+      <path d="M16 1v10M16 21v10M3 8.5l8.7 5M20.3 18.5L29 23.5" stroke="#0C1020" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="3.2" fill="#0C1020" />
+    </svg>
+  )
+}
 
 /* ---------- Status bar ---------- */
 export function StatusBar() {
@@ -22,7 +37,7 @@ export function StatusBar() {
 /* ---------- Top bar ---------- */
 export function TopBar({ title, onBack, right, left }: { title?: ReactNode; onBack?: () => void; right?: ReactNode; left?: ReactNode }) {
   return (
-    <div className="relative flex h-14 shrink-0 items-center justify-between px-4">
+    <div className="relative flex h-14 shrink-0 items-center justify-between px-5">
       <div className="flex w-20 items-center">{onBack ? <IconButton label="Back" onClick={onBack}><ChevronLeft size={20} /></IconButton> : left}</div>
       <div className="absolute left-1/2 -translate-x-1/2 text-[17px] font-semibold whitespace-nowrap">{title}</div>
       <div className="flex w-20 items-center justify-end gap-2">{right}</div>
@@ -45,7 +60,7 @@ export function Button({ variant = 'primary', size = 'lg', block, className, chi
     <button
       className={cx(
         'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[.98] disabled:opacity-40 disabled:active:scale-100',
-        size === 'lg' && 'h-14 px-6 text-[16px]',
+        size === 'lg' && 'h-[52px] px-6 text-[17px]',
         size === 'md' && 'h-11 px-5 text-[15px]',
         size === 'sm' && 'h-8 px-3.5 text-[13px]',
         variant === 'primary' && 'bg-lime text-bg hover:brightness-105',
@@ -63,17 +78,17 @@ export function Button({ variant = 'primary', size = 'lg', block, className, chi
 
 /* ---------- Card ---------- */
 export function Card({ children, className, ...p }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx('rounded-[20px] bg-surface', className)} {...p}>{children}</div>
+  return <div className={cx('rounded-[24px] bg-surface', className)} {...p}>{children}</div>
 }
 
 /* ---------- Segmented / chips ---------- */
-export function Segmented<T extends string>({ value, options, onChange, size = 'md', className }: { value: T; options: { v: T; label: ReactNode }[]; onChange: (v: T) => void; size?: 'md' | 'sm'; className?: string }) {
+export function Segmented<T extends string>({ value, options, onChange, size = 'md', tone = 'light', className }: { value: T; options: { v: T; label: ReactNode }[]; onChange: (v: T) => void; size?: 'md' | 'sm'; tone?: 'light' | 'dark'; className?: string }) {
   return (
     <div role="tablist" className={cx('flex gap-1 rounded-full bg-surface p-1', className)}>
       {options.map((o) => (
         <button key={o.v} role="tab" aria-selected={o.v === value} onClick={() => onChange(o.v)}
-          className={cx('flex-1 rounded-full font-semibold transition whitespace-nowrap', size === 'md' ? 'h-9 px-3 text-[14px]' : 'h-7 px-2.5 text-[12px]',
-            o.v === value ? 'bg-elevated text-ink' : 'text-muted hover:text-ink')}>
+          className={cx('flex-1 rounded-full font-medium transition whitespace-nowrap', size === 'md' ? 'h-10 px-3 text-[15px]' : 'h-8 px-3 text-[13px]',
+            o.v === value ? (tone === 'light' ? 'bg-ink text-bg' : 'bg-elevated text-ink') : 'text-muted hover:text-ink')}>
           {o.label}
         </button>
       ))}
@@ -83,10 +98,10 @@ export function Segmented<T extends string>({ value, options, onChange, size = '
 
 export function Chips<T extends string>({ value, options, onChange }: { value: T; options: T[]; onChange: (v: T) => void }) {
   return (
-    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
       {options.map((o) => (
         <button key={o} onClick={() => onChange(o)} aria-pressed={o === value}
-          className={cx('h-8 shrink-0 rounded-full px-3.5 text-[13px] font-semibold transition', o === value ? 'bg-ink text-bg' : 'bg-surface text-muted hover:text-ink')}>
+          className={cx('h-9 shrink-0 rounded-full px-4 text-[15px] font-medium transition', o === value ? 'bg-ink text-bg' : 'bg-surface text-muted hover:text-ink')}>
           {o}
         </button>
       ))}
@@ -94,8 +109,20 @@ export function Chips<T extends string>({ value, options, onChange }: { value: T
   )
 }
 
+export function TextTabs<T extends string>({ value, options, onChange }: { value: T; options: T[]; onChange: (v: T) => void }) {
+  return (
+    <div className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5">
+      {options.map((o) => (
+        <button key={o} onClick={() => onChange(o)} aria-pressed={o === value} className={cx('h-8 shrink-0 rounded-full px-3 text-[14px] font-medium transition', o === value ? 'bg-surface text-ink' : 'text-muted hover:text-ink')}>{o}</button>
+      ))}
+    </div>
+  )
+}
+
 /* ---------- Coin icon (letter mark, no brand logos) ---------- */
 export function CoinIcon({ sym, color, size = 36 }: { sym: string; color: string; size?: number }) {
+  const src = iconFor(sym)
+  if (src) return <img src={src} alt="" width={size} height={size} className="shrink-0 rounded-full" />
   return (
     <span className="grid shrink-0 place-items-center rounded-full font-bold" style={{ width: size, height: size, background: color, color: '#0C1020', fontSize: size * 0.36 }} aria-hidden>
       {sym.slice(0, sym.length > 3 ? 2 : 1)}
@@ -107,7 +134,7 @@ export function CoinIcon({ sym, color, size = 36 }: { sym: string; color: string
 export function Change({ v, solid }: { v: number; solid?: boolean }) {
   const up = v >= 0
   return (
-    <span className={cx('tnum inline-flex items-center rounded-md px-1.5 py-0.5 text-[12px] font-semibold', solid ? (up ? 'bg-up/20 text-up' : 'bg-down/20 text-down') : up ? 'text-up' : 'text-down')}>
+    <span className={cx('tnum inline-flex items-center justify-center text-[13px] font-semibold', solid ? cx('h-8 w-[78px] rounded-lg', up ? 'bg-[#2B3F2A] text-up' : 'bg-[#4A2A26] text-down') : up ? 'text-up' : 'text-down')}>
       {up ? '+' : ''}{fmt(v, 2)}%
     </span>
   )

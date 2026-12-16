@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ChevronRight, Eye, EyeOff, GraduationCap, History, Lock, Plus, Send } from 'lucide-react'
+import { ArrowLeftRight, ChevronRight, Eye, EyeOff, GraduationCap, History, Info, Lock, Plus, Send } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { coin, coinMeta, fmt, STAKES } from '../lib/data'
 import { demoUsd, spotUsd, stakedUsd, useStore } from '../lib/store'
@@ -15,38 +15,38 @@ export function Earn() {
   }, [s.positions, d])
   const total = stakedUsd(s)
   return (
-    <div className="px-4 pb-32">
-      <div className="flex h-14 items-center justify-between"><h1 className="text-[28px] font-semibold">Staking</h1><IconButton label="History"><History size={18} /></IconButton></div>
-      <Card className="bg-gradient-to-br from-elevated to-surface p-5">
+    <div className="px-5 pb-32">
+      <div className="flex h-20 items-center justify-between"><h1 className="text-[32px] font-medium">Staking</h1><div className="flex gap-2"><IconButton label="History"><History size={18} /></IconButton><IconButton label="About staking"><Info size={18} fill="#EEF2FF" stroke="#19203B" /></IconButton></div></div>
+      <div className="rounded-[24px] bg-[#1E2751] p-5">
         <div className="text-[13px] text-muted">Total staked</div>
-        <div className="tnum mt-1 text-[34px] leading-none font-bold">{fmt(total)} $</div>
-        <div className="mt-4 grid grid-cols-2 text-[12px] text-muted"><div>Rewards earned<div className="tnum mt-0.5 text-[16px] font-semibold text-lime">{fmt(total * 0.0021)} $</div></div><div>Today<div className="tnum mt-0.5 text-[16px] font-semibold text-lime">+{fmt(total * 0.00019)} $</div></div></div>
-      </Card>
+        <div className="tnum mt-2 text-[34px] leading-none font-semibold">{fmt(total)} $</div>
+        <div className="mt-4 flex gap-10 text-[13px] text-muted"><div>Rewards earned<div className="tnum mt-0.5 text-[17px] font-semibold text-lime">{fmt(total * 0.0021)} $</div></div><div>Today<div className="tnum mt-0.5 text-[17px] font-semibold text-lime">+{fmt(total * 0.00019)} $</div></div></div>
+      </div>
       <div className="mt-4"><Segmented value={tab} onChange={setTab} options={[{ v: 'pos', label: `My positions (${s.positions.length})` }, { v: 'avail', label: 'Available' }]} /></div>
       {tab === 'pos' ? (
         s.positions.length ? (
-          <Card className="mt-3 divide-y divide-line/70 px-4">
+          <div className="mt-3 space-y-2">
             {s.positions.map((p, i) => {
               const st = STAKES.find((x) => x.sym === p.sym)!
               return (
-                <div key={i} className="flex items-center gap-3 py-3.5">
+                <Card key={i} className="flex items-center gap-3 px-4 py-3.5">
                   <CoinIcon sym={p.sym} color={coin(p.sym).color} />
-                  <div className="flex-1"><div className="font-semibold">{fmt(p.amount, 2)} {p.sym}</div><div className="text-[12px] text-muted">{st.apr}% APR · unstake {st.unstake}</div></div>
-                  <span className={cx('rounded-full px-2.5 py-1 text-[11px] font-semibold', p.status === 'Active' ? 'bg-up/15 text-up' : 'bg-lime/15 text-lime')}>{p.status}</span>
-                </div>
+                  <div className="flex-1"><div className="text-[16px] font-medium">{fmt(p.amount, 2)} {p.sym}</div><div className="text-[12px] text-muted">{st.apr}% APR · rewards +0 {p.sym}</div></div>
+                  <span className={cx('rounded-full px-2.5 py-1 text-[12px] font-medium', p.status === 'Active' ? 'bg-[#2B3F2A] text-up' : 'bg-[#3D3420] text-[#F2C46B]')}>{p.status}</span>
+                </Card>
               )
             })}
-          </Card>
+          </div>
         ) : <p className="mt-6 text-center text-[14px] text-muted">No positions yet. Pick a coin in Available.</p>
       ) : (
         <>
-          <h2 className="mt-5 text-[18px] font-semibold">Available to stake</h2>
+          <h2 className="mt-6 text-[22px] font-medium">Available to stake</h2>
           <Card className="mt-3 divide-y divide-line/70 px-4">
             {STAKES.map((st) => (
               <button key={st.sym} onClick={() => d({ t: 'push', r: { name: 'stake', sym: st.sym } })} className="flex w-full items-center gap-3 py-3.5 text-left">
                 <CoinIcon sym={st.sym} color={coin(st.sym).color} />
-                <div className="flex-1"><div className="font-semibold">{st.sym} · {coin(st.sym).name}</div><div className="text-[12px] text-muted">Unstake {st.unstake}</div></div>
-                <div className="text-right"><div className="tnum font-semibold text-up">{st.apr}%</div><div className="text-[11px] text-faint">APR</div></div>
+                <div className="flex-1"><div className="text-[15px] font-medium">{st.sym} · {coin(st.sym).name}</div><div className="text-[12px] text-muted">Unstake {st.unstake}</div></div>
+                <div className="text-right"><div className="tnum text-[15px] font-semibold text-lime">{st.apr}%</div><div className="text-[11px] text-faint">APR</div></div>
                 <ChevronRight size={16} className="text-faint" />
               </button>
             ))}
@@ -76,7 +76,7 @@ export function Stake({ sym }: { sym: string }) {
   return (
     <div className="flex h-full flex-col">
       <TopBar onBack={() => d({ t: 'pop' })} title={`Stake ${sym}`} />
-      <div className="flex-1 overflow-y-auto px-4 pb-8">
+      <div className="flex-1 overflow-y-auto px-5 pb-8">
         <Card className="p-4">
           <div className="text-[12px] text-muted">Amount</div>
           <div className="mt-1 flex items-baseline gap-2">
@@ -98,7 +98,7 @@ export function Stake({ sym }: { sym: string }) {
         <div className="mt-3 flex items-start gap-3 rounded-2xl p-4 ring-1 ring-ink/80"><Lock size={18} className="mt-0.5 shrink-0" /><p className="text-[13px] leading-snug">Unstaking takes {st.unstake}. Staked {sym} can’t be traded or sent.</p></div>
         {tip && <div className="mt-3"><Tip step="First stake" title={`Your ${sym} will be locked`} next="Got it" onNext={() => { setTip(false); d({ t: 'seen', id: 'stake' }) }}>While staked and for {st.unstake} after you unstake, you can’t sell or send it.</Tip></div>}
       </div>
-      <div className="space-y-2 px-4 pb-10">
+      <div className="space-y-2 px-5 pb-10">
         {avail === 0 && <Button block variant="secondary" onClick={() => { d({ t: 'tradeSym', sym }); d({ t: 'tab', tab: 'trade' }) }}>Buy {sym} first</Button>}
         <Button block disabled={!amt || over || tip} onClick={() => { d({ t: 'stake', sym, amount: amt }); d({ t: 'reset', r: { name: 'earn' } }); d({ t: 'toast', msg: `${fmt(amt, 2)} ${sym} staked · activating` }) }}>Continue</Button>
       </div>
@@ -114,7 +114,7 @@ export function Assets() {
   const H = (v: string) => (s.hidden ? '••••' : v)
   const coins = Object.entries(s.spot).filter(([, v]) => v > 0.0000001)
   return (
-    <div className="px-4 pt-2 pb-32">
+    <div className="px-5 pt-3 pb-32">
       <Segmented size="sm" value="Review" onChange={() => {}} options={['Review', 'Spot', 'Earn', 'Funding'].map((v) => ({ v, label: v }))} />
       <Card className="mt-4 bg-gradient-to-br from-elevated to-surface p-5">
         <div className="flex items-center justify-between text-[13px] text-muted">

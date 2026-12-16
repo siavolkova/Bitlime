@@ -19,7 +19,7 @@ export function Method() {
   return (
     <div className="flex h-full flex-col">
       <TopBar onBack={() => d({ t: 'pop' })} title="Buy / enter / P2P" right={<span className="rounded-full bg-surface px-2.5 py-1 text-[12px] font-semibold">EUR</span>} />
-      <div className="flex-1 overflow-y-auto px-4 pb-10">
+      <div className="flex-1 overflow-y-auto px-5 pb-10">
         <h2 className="mt-2 text-[18px] font-semibold">I don’t have any crypto assets</h2>
         <Card className="mt-3 divide-y divide-line/70">
           <Row I={Users} rec t="P2P trading" sub="Bank transfer, Revolut, Wise" onClick={() => setP2p(true)} />
@@ -62,7 +62,7 @@ export function SelectCoin() {
   return (
     <div className="flex h-full flex-col">
       <TopBar onBack={() => d({ t: 'pop' })} title="Select a coin" right={<IconButton label="History"><History size={18} /></IconButton>} />
-      <div className="flex-1 overflow-y-auto px-4 pb-10">
+      <div className="flex-1 overflow-y-auto px-5 pb-10">
         <label className="flex h-12 items-center gap-2 rounded-full bg-surface px-4"><Search size={18} className="text-faint" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search coin" className="flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint" /></label>
         {!q && (
           <>

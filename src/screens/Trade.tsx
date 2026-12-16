@@ -1,8 +1,8 @@
-import { ChevronDown, CircleHelp, FileText, Play, Star, Bell, Share2 } from 'lucide-react'
+import { ChartLine, ChevronDown, CircleHelp, Ellipsis, FileText, Play, Search, SlidersHorizontal, Star, Bell, Share2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { coin, COINS, fmt, fmtPrice } from '../lib/data'
 import { useStore } from '../lib/store'
-import { Button, Candles, Card, Change, Chips, CoinIcon, IconButton, RiskBadge, Segmented, Sheet, Tip, TopBar, cx } from '../ui'
+import { Button, Candles, Card, Change, Chips, CoinIcon, IconButton, RiskBadge, Segmented, Sheet, TextTabs, Tip, TopBar, cx } from '../ui'
 import { MarketRow } from './Home'
 
 /* ---------- Order book (static, around the price) ---------- */
@@ -11,7 +11,7 @@ function Book({ price }: { price: number }) {
   const asks = rows(1).reverse(), bids = rows(-1)
   return (
     <div className="tnum text-[11px]">
-      <div className="mb-1 flex justify-between text-faint"><span>Price</span><span>Qty</span></div>
+      <div className="mb-1 flex justify-between leading-tight text-faint"><span>Price<br />(USDT)</span><span className="text-right">Qty<br />(BTC)</span></div>
       {asks.map((r, i) => <div key={i} className="relative flex justify-between py-[3px]"><span className="absolute inset-y-0 right-0 bg-down/12" style={{ width: `${r.q * 60}%` }} /><span className="relative text-down">{fmtPrice(r.p)}</span><span className="relative text-muted">{r.q.toFixed(4)}</span></div>)}
       <div className="py-1.5 text-[15px] font-bold">{fmtPrice(price)}</div>
       {bids.map((r, i) => <div key={i} className="relative flex justify-between py-[3px]"><span className="absolute inset-y-0 right-0 bg-up/12" style={{ width: `${r.q * 60}%` }} /><span className="relative text-up">{fmtPrice(r.p)}</span><span className="relative text-muted">{r.q.toFixed(4)}</span></div>)}
@@ -54,31 +54,38 @@ export function Trade() {
 
   return (
     <div className="pb-32">
-      <div className="flex items-center gap-2 px-4 pt-2">
-        <Segmented size="sm" value="Spot" onChange={() => {}} options={[{ v: 'Conversion', label: 'Conversion' }, { v: 'Spot', label: 'Spot' }, { v: 'Margin', label: 'Margin' }]} className="flex-1" />
-        <IconButton label="Help" className="h-9 w-9"><CircleHelp size={17} /></IconButton>
+      <div className="flex items-center gap-2 px-5 pt-3">
+        {['Conversion', 'Spot', 'Margin'].map((x) => <span key={x} className={cx('h-9 rounded-full px-4 text-[15px] leading-9 font-medium', x === 'Spot' ? 'bg-ink text-bg' : 'bg-surface text-muted')}>{x}</span>)}
+        <span className="flex-1" />
+        <IconButton label="Help" className="h-9 w-9"><CircleHelp size={17} fill="#EEF2FF" stroke="#19203B" /></IconButton>
+        <IconButton label="Settings" className="h-9 w-9"><SlidersHorizontal size={16} /></IconButton>
       </div>
 
       {demo && (
-        <div className="mx-4 mt-3 flex items-center gap-3 rounded-2xl bg-lime/10 p-3 ring-1 ring-lime/25">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-lime text-bg"><Play size={14} fill="currentColor" /></span>
-          <div className="flex-1"><div className="text-[14px] font-semibold">Demo mode</div><div className="text-[12px] text-muted">Practice balance: {fmt(s.demo.usdt)} USDT · no real money</div></div>
+        <div className="mx-5 mt-4 flex items-center gap-3 rounded-[20px] bg-[#1C2620] p-4">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-lime text-bg"><Play size={12} fill="currentColor" /></span>
+          <div className="flex-1"><div className="text-[15px] font-medium">Demo mode</div><div className="text-[12px] text-muted">Practice balance: {fmt(s.demo.usdt, 0)} USDT · no real money</div></div>
           {s.stage === 'verified' && s.spot.USDT > 0 && <Button size="sm" variant="secondary" onClick={() => d({ t: 'demo', on: false })}>Exit</Button>}
         </div>
       )}
 
-      <div className="mt-3 flex items-center justify-between px-4">
-        <button onClick={() => setPairSheet(true)} className="flex items-center gap-2 text-[20px] font-bold">
-          {sym}/USDT {demo && <span className="rounded-md bg-lime px-1.5 py-0.5 text-[10px] font-bold text-bg">DEMO</span>}<ChevronDown size={18} />
-        </button>
-        <Change v={c.change} />
+      <div className="mt-4 px-5"><Segmented tone="dark" value="trade" onChange={(v) => v === 'chart' && d({ t: 'push', r: { name: 'pair', sym } })} options={[{ v: 'chart', label: 'Chart' }, { v: 'trade', label: 'Trade' }]} /></div>
+
+      <div className="mt-4 flex items-start justify-between px-5">
+        <div>
+          <button onClick={() => setPairSheet(true)} className="flex items-center gap-2 text-[20px] font-medium">
+            {sym}/USDT {demo && <span className="rounded-md bg-lime px-1.5 py-0.5 text-[11px] font-semibold text-bg">DEMO</span>}<ChevronDown size={16} className="text-muted" />
+          </button>
+          <div className="mt-1"><Change v={c.change} /></div>
+        </div>
+        <div className="flex gap-2"><IconButton label="Chart" className="h-9 w-9" onClick={() => d({ t: 'push', r: { name: 'pair', sym } })}><ChartLine size={16} /></IconButton><IconButton label="More" className="h-9 w-9"><Ellipsis size={16} /></IconButton></div>
       </div>
 
-      <div className="mt-3 grid grid-cols-[1fr_120px] gap-3 px-4">
+      <div className="mt-4 grid grid-cols-[1fr_118px] gap-3 px-5">
         <div className="space-y-2.5">
           <div className="flex gap-1 rounded-full bg-surface p-1">
             {(['buy', 'sell'] as const).map((x) => (
-              <button key={x} onClick={() => setSide(x)} className={cx('h-9 flex-1 rounded-full text-[14px] font-semibold capitalize', side === x ? (x === 'buy' ? 'bg-ink text-bg' : 'bg-down text-bg') : 'text-muted')}>{x}</button>
+              <button key={x} onClick={() => setSide(x)} className={cx('h-9 flex-1 rounded-full text-[15px] font-medium capitalize', side === x ? (x === 'buy' ? 'bg-ink text-bg' : 'bg-down text-bg') : 'text-muted')}>{x}</button>
             ))}
           </div>
           <div className="relative">
@@ -111,13 +118,13 @@ export function Trade() {
       </div>
 
       {tip >= 0 && (
-        <div className="mt-3 px-4">
+        <div className="mt-3 px-5">
           <Tip step={`Tip ${tip + 1} of 3`} title={TIPS[tip].title} onSkip={skipTips} next={tip === 2 ? 'Got it' : 'Next'} onNext={() => (tip === 2 ? skipTips() : setTip(tip + 1))}>{TIPS[tip].body}</Tip>
         </div>
       )}
 
-      <div className="mt-6 px-4">
-        <div className="flex items-center gap-4 text-[15px] font-semibold"><span>{demo ? 'Demo orders' : 'Orders'} ({myOrders.length})</span><span className="text-muted">Order history</span></div>
+      <div className="mt-6 px-5">
+        <div className="flex items-center gap-4 text-[16px] font-medium"><span>{demo ? 'Demo orders' : 'Orders'} ({myOrders.length})</span><span className="text-muted">Order history</span></div>
         {myOrders.length ? (
           <Card className="mt-3 divide-y divide-line/70 px-4">
             {myOrders.map((o) => (
@@ -155,7 +162,7 @@ export function Trade() {
 export function Markets() {
   const { s } = useStore()
   const [tab, setTab] = useState<'Market' | 'Favorites' | 'Gainers'>('Market')
-  const [sector, setSector] = useState<'All' | 'Layer 1' | 'Solana' | 'Meme' | 'AI' | 'RWA'>('All')
+  const [sector, setSector] = useState<'All' | 'Layer 1' | 'Solana' | 'RWA' | 'Meme' | 'AI'>('All')
   const [q, setQ] = useState('')
   const list = useMemo(() => {
     let l = COINS.filter((c) => c.sym !== 'USDC')
@@ -166,11 +173,16 @@ export function Markets() {
     return l
   }, [tab, sector, q, s.favorites])
   return (
-    <div className="px-4 pt-2 pb-32">
-      <label className="flex h-12 items-center gap-2 rounded-full bg-surface px-4"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pairs" className="flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint" /></label>
-      <div className="mt-4"><Segmented size="sm" value={tab} onChange={setTab} options={[{ v: 'Market', label: 'Market' }, { v: 'Favorites', label: 'Favorites' }, { v: 'Gainers', label: 'Gainers' }]} /></div>
-      <div className="mt-3"><Chips value={sector} onChange={setSector} options={['All', 'Layer 1', 'Solana', 'Meme', 'AI', 'RWA']} /></div>
-      <Card className="mt-3 divide-y divide-line/70 px-3">
+    <div className="px-5 pt-3 pb-32">
+      <div className="flex gap-2">
+        <label className="flex h-11 flex-1 items-center gap-2 rounded-full bg-surface px-4"><Search size={17} className="text-muted" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pairs" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted" /></label>
+        <IconButton label="More" className="h-11 w-11"><Ellipsis size={18} /></IconButton>
+      </div>
+      <div className="mt-5"><Chips value={tab} onChange={setTab} options={['Market', 'Favorites', 'Gainers']} /></div>
+      <div className="mt-4 text-[15px] font-medium text-muted">Spot</div>
+      <div className="mt-2"><TextTabs value={sector} onChange={setSector} options={['All', 'Layer 1', 'Solana', 'RWA', 'Meme', 'AI']} /></div>
+      <Card className="mt-3 divide-y divide-line/70 px-4 pt-1">
+        <div className="flex justify-between pt-2 pb-1 text-[12px] text-faint"><span>Trading pairs</span><span className="flex gap-9"><span>Price</span><span>24h change</span></span></div>
         {list.map((c) => <MarketRow key={c.sym} sym={c.sym} />)}
         {!list.length && <div className="py-8 text-center text-[14px] text-muted">{tab === 'Favorites' ? 'No favorites yet. Tap the star on a pair.' : 'Nothing found'}</div>}
       </Card>
@@ -191,7 +203,7 @@ export function Pair({ sym }: { sym: string }) {
           <IconButton label={fav ? 'Remove from favorites' : 'Add to favorites'} className="h-9 w-9" onClick={() => d({ t: 'fav', sym })}><Star size={16} className={fav ? 'fill-lime text-lime' : ''} /></IconButton>
           <IconButton label="Price alert" className="h-9 w-9" onClick={() => d({ t: 'toast', msg: `Alert set: ${sym} ±5%` })}><Bell size={16} /></IconButton>
         </>} />
-      <div className="flex-1 overflow-y-auto px-4 pb-32">
+      <div className="flex-1 overflow-y-auto px-5 pb-32">
         <div className="flex items-center gap-3">
           <CoinIcon sym={c.sym} color={c.color} size={40} />
           <div><div className="tnum text-[28px] leading-none font-bold">{fmtPrice(c.price)}</div><div className="mt-1 flex items-center gap-2 text-[13px] text-muted">≈ {fmtPrice(c.price)} $ <Change v={c.change} /></div></div>

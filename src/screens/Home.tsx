@@ -1,26 +1,20 @@
-import { Bell, ChevronRight, GraduationCap, Gift, LayoutGrid, Lock, Newspaper, ScanLine, User, Wallet, TrendingUp, Eye, EyeOff } from 'lucide-react'
+import { ChevronRight, GraduationCap, Gift, LayoutGrid, Lock, Newspaper, Search, Sparkles, User, Wallet, TrendingUp, Eye, EyeOff, PlayCircle, Triangle } from 'lucide-react'
 import { useState } from 'react'
 import { coin, COINS, fmt, fmtPrice, STARTER } from '../lib/data'
 import { spotUsd, useStore } from '../lib/store'
-import { Button, Card, Change, CheckCircle, CoinIcon, IconButton, RiskBadge, Segmented, Sparkline, cx } from '../ui'
-
-function Brand() {
-  return (
-    <div className="flex items-center gap-2 text-[20px] font-bold">
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-lime text-bg"><span className="text-[15px]">+</span></span>Bitlime
-    </div>
-  )
-}
+import { Button, Card, Change, Chips, CheckCircle, CoinIcon, IconButton, LogoMark, RiskBadge, Segmented, cx } from '../ui'
 
 function Header() {
   return (
-    <div className="flex h-14 items-center justify-between px-4">
-      <IconButton label="Profile"><User size={18} /></IconButton>
-      <Brand />
-      <div className="flex gap-2"><IconButton label="Notifications"><Bell size={18} /></IconButton><IconButton label="Scan"><ScanLine size={18} /></IconButton></div>
+    <div className="flex h-16 items-center justify-between px-5">
+      <IconButton label="Profile"><User size={18} fill="currentColor" /></IconButton>
+      <div className="flex items-center gap-2 text-[22px] font-semibold tracking-tight"><LogoMark size={26} />Bitlime</div>
+      <div className="flex gap-2"><IconButton label="Search"><Search size={18} strokeWidth={2.6} /></IconButton><IconButton label="Menu"><LayoutGrid size={17} fill="currentColor" /></IconButton></div>
     </div>
   )
 }
+
+const BALANCE = 'rounded-[24px] bg-gradient-to-br from-[#2A3563] to-[#1C2447] ring-1 ring-white/10'
 
 export function Home() {
   const { s } = useStore()
@@ -30,44 +24,46 @@ export function Home() {
 /* ---------- Before sign-up: account preview with a locked balance ---------- */
 function GuestHome() {
   const { s, d } = useStore()
-  const [tab, setTab] = useState<'Favorites' | 'Popular' | 'New'>('Favorites')
+  const [tab, setTab] = useState<'Favorites' | 'Popular' | 'New' | 'Active coins'>('Favorites')
+  const [mkt, setMkt] = useState<'spot' | 'deriv'>('spot')
   const [picked, setPicked] = useState<string[]>(s.favorites)
-  const list = tab === 'Favorites' ? STARTER : tab === 'Popular' ? ['BTC', 'ETH', 'SOL', 'CAT', 'TAO', 'PUMP'] : ['ONDO', 'TAO', 'DOT']
+  const list = tab === 'Favorites' ? STARTER : tab === 'Popular' ? ['BTC', 'ETH', 'SOL', 'CAT', 'TAO', 'PUMP'] : tab === 'New' ? ['ONDO', 'TAO', 'DOT'] : ['BTC', 'ETH', 'SOL', 'TON']
   return (
     <div className="pb-32">
       <Header />
-      <div className="px-4">
-        <Card className="relative overflow-hidden bg-gradient-to-br from-elevated to-surface p-5">
-          <div className="flex items-center justify-between text-[13px] text-muted"><span className="flex items-center gap-1.5">Overall balance <Lock size={13} /></span><span className="rounded-full bg-bg/60 px-2.5 py-1 text-[12px] font-semibold">USD</span></div>
-          <div className="tnum mt-2 text-[40px] leading-none font-bold text-ink/25 blur-[1.5px] select-none" aria-label="Balance locked until sign-up">0.00 $</div>
-          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-bg/50 p-3">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-bg"><Gift size={18} /></span>
-            <div><div className="text-[14px] font-semibold">Up to 1,000 USDT in rewards</div><div className="text-[12px] text-muted">Sign up and verify · conditions apply</div></div>
+      <div className="px-5">
+        <div className={cx(BALANCE, 'p-5')}>
+          <div className="flex items-center justify-between text-[13px] text-muted"><span className="flex items-center gap-1.5">Overall balance <Lock size={13} fill="currentColor" /></span><span className="rounded-full bg-white/8 px-2.5 py-1 text-[12px] font-medium text-ink">USD</span></div>
+          <div className="tnum mt-3 text-[40px] leading-none font-semibold text-ink/80 blur-[5px] select-none" aria-label="Balance locked until sign-up">1,000.00 <span className="text-[20px]">$</span></div>
+          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#121A36] p-3">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-bg"><Sparkles size={15} fill="currentColor" /></span>
+            <div><div className="text-[15px] font-medium">Up to 1,000 USDT in rewards</div><div className="text-[12px] text-muted">Sign up and verify · conditions apply</div></div>
           </div>
           <Button block className="mt-4" onClick={() => d({ t: 'push', r: { name: 'signup' } })}>Registration</Button>
-          <button className="mx-auto mt-3 flex items-center gap-2 text-[14px] font-semibold text-muted hover:text-ink" onClick={() => { d({ t: 'demo', on: true }); d({ t: 'tab', tab: 'trade' }) }}>
-            <span className="h-2 w-2 rounded-full bg-ink" /> or try Demo trading
+          <button className="mx-auto mt-3.5 flex items-center gap-2 text-[15px] font-medium text-ink/90 hover:text-ink" onClick={() => { d({ t: 'demo', on: true }); d({ t: 'tab', tab: 'trade' }) }}>
+            <PlayCircle size={17} fill="#EEF2FF" stroke="#0C1020" /> or try Demo trading
           </button>
-        </Card>
+        </div>
 
         <button className="mt-4 flex w-full items-center gap-2 rounded-full bg-surface px-3 py-2 text-left text-[13px]">
-          <span className="flex items-center gap-1 rounded-full bg-lime px-2 py-0.5 text-[11px] font-bold text-bg"><Newspaper size={12} />News</span>
-          <span className="truncate text-muted">Bitcoin (BTC) holds above 100,000 USDT</span><span className="ml-auto shrink-0 text-[12px] text-faint">Jul 18</span>
+          <span className="flex items-center gap-1 rounded-full bg-elevated px-2 py-0.5 text-[11px] font-semibold text-ink"><Newspaper size={12} className="text-lime" />News</span>
+          <span className="truncate">Bitcoin (BTC) dips below 101,000 USDT…</span><span className="ml-auto shrink-0 text-[12px] text-faint">Jul 18</span>
         </button>
 
-        <div className="mt-6 flex items-end justify-between">
-          <div><h2 className="text-[20px] font-semibold">Starter pairs</h2><p className="text-[13px] text-muted">Pick pairs for your favorites</p></div>
+        <div className="mt-6 flex items-center justify-between gap-3">
+          <div><h2 className="text-[22px] font-medium">Starter pairs</h2><p className="text-[13px] text-muted">Pick pairs for your favorites</p></div>
+          <Segmented size="sm" tone="dark" value={mkt} onChange={setMkt} options={[{ v: 'spot', label: 'Spot' }, { v: 'deriv', label: 'Derivative' }]} />
         </div>
-        <div className="mt-3"><Segmented size="sm" value={tab} onChange={setTab} options={[{ v: 'Favorites', label: 'Favorites' }, { v: 'Popular', label: 'Popular' }, { v: 'New', label: 'New' }]} /></div>
+        <div className="mt-3"><Chips value={tab} onChange={setTab} options={['Favorites', 'Popular', 'New', 'Active coins']} /></div>
         <div className="mt-3 space-y-2">
           {list.map((sym) => {
             const c = coin(sym), on = picked.includes(sym)
             return (
               <button key={sym} onClick={() => setPicked(on ? picked.filter((x) => x !== sym) : [...picked, sym])} aria-pressed={on}
-                className={cx('flex w-full items-center gap-3 rounded-2xl p-3 text-left transition', on ? 'bg-elevated ring-1 ring-lime/40' : 'bg-surface')}>
-                <CoinIcon sym={c.sym} color={c.color} size={34} />
-                <div className="flex min-w-0 flex-1 items-center gap-2"><span className="font-semibold">{c.sym}</span><span className="text-[12px] text-faint">/ USDT</span>{c.risk && <RiskBadge />}</div>
-                <div className="text-right"><div className="tnum text-[14px] font-semibold">{fmtPrice(c.price)}</div><Change v={c.change} /></div>
+                className={cx('flex w-full items-center gap-3 rounded-[20px] bg-surface px-3 py-3 text-left ring-1 transition', on ? 'ring-white/25' : 'ring-white/10')}>
+                <CoinIcon sym={c.sym} color={c.color} size={32} />
+                <div className="flex min-w-0 flex-1 items-center gap-2"><span className="text-[15px] font-medium">{c.sym}</span>{c.risk && <RiskBadge />}<span className="text-[12px] text-faint">/ USDT</span></div>
+                <div className="text-right"><div className="tnum text-[15px] font-medium">{fmtPrice(c.price)}</div><Change v={c.change} /></div>
                 <CheckCircle on={on} />
               </button>
             )
@@ -98,10 +94,10 @@ function UserHome() {
   return (
     <div className="pb-32">
       <Header />
-      <div className="px-4">
+      <div className="px-5">
         {done < 4 ? (
           <>
-            <h1 className="text-[24px] font-semibold">Welcome to Bitlime</h1>
+            <h1 className="text-[26px] font-medium">Welcome to Bitlime</h1>
             <p className="text-[13px] text-muted">Four steps to get started.</p>
             <Card className="mt-4 p-4">
               <div className="flex items-center justify-between"><h2 className="text-[16px] font-semibold">Your first steps</h2><span className="rounded-full bg-lime/15 px-2 py-0.5 text-[12px] font-semibold text-lime">{done} of 4</span></div>
@@ -122,17 +118,18 @@ function UserHome() {
         ) : null}
 
         {deposited && (
-          <Card className="mt-4 bg-gradient-to-br from-elevated to-surface p-5">
+          <div className={cx(BALANCE, 'mt-4 p-5')}>
             <div className="flex items-center justify-between text-[13px] text-muted">
               <button className="flex items-center gap-1.5" onClick={() => d({ t: 'hide' })} aria-label={s.hidden ? 'Show balance' : 'Hide balance'}>Overall balance {s.hidden ? <EyeOff size={14} /> : <Eye size={14} />}</button>
-              <span className="rounded-full bg-bg/60 px-2.5 py-1 text-[12px] font-semibold">USD</span>
+              <span className="rounded-full bg-white/8 px-2.5 py-1 text-[12px] font-medium text-ink">USD</span>
             </div>
-            <div className="tnum mt-2 text-[40px] leading-none font-bold">{s.hidden ? '••••••' : `${fmt(total)} $`}</div>
+            <div className="tnum mt-3 text-[46px] leading-none font-semibold tracking-tight">{s.hidden ? '••••••' : <>{fmt(total, 0)} <span className="text-[24px] text-muted">$</span></>}</div>
+            <div className="mt-3 flex items-center gap-2 text-[13px] text-muted"><span className="flex items-center gap-1 rounded-full bg-[#2B3F2A] px-2 py-0.5 font-semibold text-up"><Triangle size={9} fill="currentColor" />0.00%</span>past 24 hours</div>
             <Button block className="mt-4" onClick={() => d({ t: 'push', r: { name: 'method' } })}>Buy / enter / P2P</Button>
-          </Card>
+          </div>
         )}
 
-        <div className="mt-5 grid grid-cols-5 gap-2 text-center text-[12px] text-muted">
+        <div className="mt-5 grid grid-cols-5 gap-1 text-center text-[13px]">
           {[
             { l: 'Education', I: GraduationCap, go: () => d({ t: 'push', r: { name: 'lesson', id: 'what' } }) },
             { l: 'Bonus', I: Gift, go: () => d({ t: 'toast', msg: 'Rewards unlock after the first deposit' }) },
@@ -140,12 +137,12 @@ function UserHome() {
             { l: 'Earn', I: TrendingUp, go: () => d({ t: 'tab', tab: 'earn' }) },
             { l: 'More', I: LayoutGrid, go: () => d({ t: 'tab', tab: 'markets' }) },
           ].map(({ l, I, go }) => (
-            <button key={l} onClick={go} className="flex flex-col items-center gap-1.5 hover:text-ink"><span className="grid h-12 w-12 place-items-center rounded-full bg-surface text-ink"><I size={20} /></span>{l}</button>
+            <button key={l} onClick={go} className="flex flex-col items-center gap-2 text-ink/90 hover:text-ink"><span className="grid h-14 w-14 place-items-center rounded-full bg-surface text-lime"><I size={22} /></span>{l}</button>
           ))}
         </div>
 
-        <div className="mt-6 flex items-center justify-between"><h2 className="text-[20px] font-semibold">Learn the basics</h2><button className="text-[13px] font-semibold text-lime" onClick={() => d({ t: 'push', r: { name: 'lesson', id: 'what' } })}>All lessons</button></div>
-        <div className="no-scrollbar -mx-4 mt-3 flex gap-3 overflow-x-auto px-4">
+        <div className="mt-6 flex items-center justify-between"><h2 className="text-[22px] font-medium">Learn the basics</h2><button className="text-[13px] font-semibold text-lime" onClick={() => d({ t: 'push', r: { name: 'lesson', id: 'what' } })}>All lessons</button></div>
+        <div className="no-scrollbar -mx-5 mt-3 flex gap-3 overflow-x-auto px-5">
           {([['what', 'What is cryptocurrency?', '2 min'], ['networks', 'Why networks matter', '4 min']] as const).map(([id, t, m]) => {
             const done = s.lessons.includes(id)
             return (
@@ -158,7 +155,7 @@ function UserHome() {
           })}
         </div>
 
-        <h2 className="mt-6 text-[20px] font-semibold">Markets</h2>
+        <h2 className="mt-6 text-[22px] font-medium">Markets</h2>
         <Card className="mt-3 divide-y divide-line/70 px-3">
           {['BTC', 'ETH', 'SOL'].map((sym) => <MarketRow key={sym} sym={sym} />)}
         </Card>
@@ -175,11 +172,11 @@ export function MarketRow({ sym, onClick }: { sym: string; onClick?: () => void 
     <button onClick={onClick ?? (() => d({ t: 'push', r: { name: 'pair', sym } }))} className="flex w-full items-center gap-3 py-3 text-left">
       <CoinIcon sym={c.sym} color={c.color} size={36} />
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5"><span className="font-semibold">{c.sym}</span><span className="text-[12px] text-faint">/ USDT</span>{c.risk && <RiskBadge />}</div>
+        <div className="flex items-center gap-1.5"><span className="text-[15px] font-medium">{c.sym}</span><span className="text-[12px] text-faint">/ USDT</span>{c.risk && <RiskBadge />}</div>
         <div className="text-[12px] text-faint">Vol {c.vol} USDT</div>
       </div>
-      <Sparkline seed={c.sym} up={c.change >= 0} w={56} h={24} />
-      <div className="w-[92px] text-right"><div className="tnum text-[15px] font-semibold">{fmtPrice(c.price)}</div><Change v={c.change} solid /></div>
+      <div className="tnum text-right text-[15px] font-medium">{fmtPrice(c.price)}</div>
+      <Change v={c.change} solid />
     </button>
   )
 }
