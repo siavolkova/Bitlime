@@ -85,7 +85,7 @@ export function SelectCoin() {
         <p className="-mt-2 mb-3 text-[13px] text-muted">Use the same network as the wallet you send from, or the funds may be lost.</p>
         <div className="space-y-2">
           {pick && networksFor(pick).map((n) => (
-            <button key={n.id} onClick={() => { const s = pick; setPick(null); d({ t: 'push', r: { name: 'address', sym: s, network: n.name } }) }} className="w-full rounded-2xl bg-elevated p-4 text-left transition hover:ring-1 hover:ring-lime/40">
+            <button key={n.id} onClick={() => { const s = pick; setPick(null); d({ t: 'push', r: { name: 'address', sym: s, network: n.name } }) }} className="w-full rounded-[20px] bg-elevated p-4 text-left transition hover:ring-1 hover:ring-lime/40">
               <div className="flex items-center gap-2 text-[15px] font-semibold">{n.name}{n.recommended && <span className="rounded-md bg-lime px-1.5 py-0.5 text-[10px] font-bold text-bg">Recommended</span>}<ChevronRight size={16} className="ml-auto text-faint" /></div>
               <div className="mt-2 grid grid-cols-3 gap-2 text-[12px]">
                 <div><div className="text-faint">Confirmations</div><div className="font-semibold">{n.conf}</div></div>

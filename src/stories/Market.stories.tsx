@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge, Sparkline } from '../ui'
+import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge } from '../ui'
 import { COINS, fmtPrice } from '../lib/data'
 
 const meta = { title: 'Components/Market data', component: Change } satisfies Meta<typeof Change>
@@ -13,12 +13,11 @@ export const PairRow: S = {
   args: { v: 0 },
   render: () => (
     <Card className="divide-y divide-line/70 px-3">
-      {COINS.slice(0, 4).concat(COINS.filter((c) => c.risk)).map((c) => (
+      {COINS.slice(0, 6).map((c) => (
         <div key={c.sym} className="flex items-center gap-3 py-3">
           <CoinIcon sym={c.sym} color={c.color} />
-          <div className="flex-1"><div className="flex items-center gap-1.5 font-semibold">{c.sym}<span className="text-[12px] font-normal text-faint">/ USDT</span>{c.risk && <RiskBadge />}</div><div className="text-[12px] text-faint">Vol {c.vol} USDT</div></div>
-          <Sparkline seed={c.sym} up={c.change >= 0} w={56} h={24} />
-          <div className="w-[88px] text-right"><div className="tnum font-semibold">{fmtPrice(c.price)}</div><Change v={c.change} solid /></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-1.5 whitespace-nowrap"><span className="text-[15px] font-medium">{c.sym}</span><span className="text-[12px] text-faint">/ USDT</span>{c.risk && <RiskBadge />}</div><div className="text-[12px] text-faint">Vol {c.vol} USDT</div></div>
+          <div className="tnum text-right text-[15px] font-medium">{fmtPrice(c.price)}</div><Change v={c.change} solid />
         </div>
       ))}
     </Card>

@@ -110,7 +110,7 @@
         {
           "id": "components-market-data--pair-row",
           "name": "Pair Row",
-          "snippet": "const PairRow = () => (\n  <Card className=\"divide-y divide-line/70 px-3\">\n    {COINS.slice(0, 4).concat(COINS.filter((c) => c.risk)).map((c) => (\n      <div key={c.sym} className=\"flex items-center gap-3 py-3\">\n        <CoinIcon sym={c.sym} color={c.color} />\n        <div className=\"flex-1\"><div className=\"flex items-center gap-1.5 font-semibold\">{c.sym}<span className=\"text-[12px] font-normal text-faint\">/ USDT</span>{c.risk && <RiskBadge />}</div><div className=\"text-[12px] text-faint\">Vol {c.vol} USDT</div></div>\n        <Sparkline seed={c.sym} up={c.change >= 0} w={56} h={24} />\n        <div className=\"w-[88px] text-right\"><div className=\"tnum font-semibold\">{fmtPrice(c.price)}</div><Change v={c.change} solid /></div>\n      </div>\n    ))}\n  </Card>\n);"
+          "snippet": "const PairRow = () => (\n  <Card className=\"divide-y divide-line/70 px-3\">\n    {COINS.slice(0, 6).map((c) => (\n      <div key={c.sym} className=\"flex items-center gap-3 py-3\">\n        <CoinIcon sym={c.sym} color={c.color} />\n        <div className=\"min-w-0 flex-1\"><div className=\"flex items-center gap-1.5 whitespace-nowrap\"><span className=\"text-[15px] font-medium\">{c.sym}</span><span className=\"text-[12px] text-faint\">/ USDT</span>{c.risk && <RiskBadge />}</div><div className=\"text-[12px] text-faint\">Vol {c.vol} USDT</div></div>\n        <div className=\"tnum text-right text-[15px] font-medium\">{fmtPrice(c.price)}</div><Change v={c.change} solid />\n      </div>\n    ))}\n  </Card>\n);"
         },
         {
           "id": "components-market-data--starter-pair-selection",
@@ -123,7 +123,7 @@
           "snippet": "const CandleChart = () => <Card className=\"p-2\"><Candles seed=\"BTC1h\" /></Card>;"
         }
       ],
-      "import": "import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge, Sparkline } from '../ui';"
+      "import": "import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge } from '../ui';"
     },
     "components-overlays": {
       "id": "components-overlays",
@@ -178,6 +178,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 145
+    "durationMs": 105
   }
 }

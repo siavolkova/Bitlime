@@ -29,7 +29,7 @@ export function Earn() {
             {s.positions.map((p, i) => {
               const st = STAKES.find((x) => x.sym === p.sym)!
               return (
-                <Card key={i} className="flex items-center gap-3 px-4 py-3.5">
+                <Card key={i} className="flex items-center gap-3 rounded-[20px] px-4 py-3.5">
                   <CoinIcon sym={p.sym} color={coin(p.sym).color} />
                   <div className="flex-1"><div className="text-[16px] font-medium">{fmt(p.amount, 2)} {p.sym}</div><div className="text-[12px] text-muted">{st.apr}% APR · rewards +0 {p.sym}</div></div>
                   <span className={cx('rounded-full px-2.5 py-1 text-[12px] font-medium', p.status === 'Active' ? 'bg-[#2B3F2A] text-up' : 'bg-[#3D3420] text-[#F2C46B]')}>{p.status}</span>

@@ -27,7 +27,7 @@ function GuestHome() {
   const [tab, setTab] = useState<'Favorites' | 'Popular' | 'New' | 'Active coins'>('Favorites')
   const [mkt, setMkt] = useState<'spot' | 'deriv'>('spot')
   const [picked, setPicked] = useState<string[]>(s.favorites)
-  const list = tab === 'Favorites' ? STARTER : tab === 'Popular' ? ['BTC', 'ETH', 'SOL', 'CAT', 'TAO', 'PUMP'] : tab === 'New' ? ['ONDO', 'TAO', 'DOT'] : ['BTC', 'ETH', 'SOL', 'TON']
+  const list = tab === 'Favorites' ? STARTER : tab === 'Popular' ? ['BTC', 'ETH', 'SOL', 'CAT', 'TAO', 'PUMP'] : tab === 'New' ? ['0G', 'ORDI', 'TAC'] : ['BTC', 'ETH', 'SOL', 'TON']
   return (
     <div className="pb-32">
       <Header />
@@ -60,9 +60,9 @@ function GuestHome() {
             const c = coin(sym), on = picked.includes(sym)
             return (
               <button key={sym} onClick={() => setPicked(on ? picked.filter((x) => x !== sym) : [...picked, sym])} aria-pressed={on}
-                className={cx('flex w-full items-center gap-3 rounded-[20px] bg-surface px-3 py-3 text-left ring-1 transition', on ? 'ring-white/25' : 'ring-white/10')}>
+                className={cx('flex w-full items-center gap-3 rounded-full bg-surface py-3 pr-3.5 pl-3 text-left ring-1 transition', on ? 'ring-lime/45' : 'ring-lime/20')}>
                 <CoinIcon sym={c.sym} color={c.color} size={32} />
-                <div className="flex min-w-0 flex-1 items-center gap-2"><span className="text-[15px] font-medium">{c.sym}</span>{c.risk && <RiskBadge />}<span className="text-[12px] text-faint">/ USDT</span></div>
+                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden whitespace-nowrap"><span className="truncate text-[15px] font-medium">{c.sym}</span>{c.risk && <RiskBadge />}<span className="text-[12px] text-faint">/ USDT</span></div>
                 <div className="text-right"><div className="tnum text-[15px] font-medium">{fmtPrice(c.price)}</div><Change v={c.change} /></div>
                 <CheckCircle on={on} />
               </button>
@@ -172,7 +172,7 @@ export function MarketRow({ sym, onClick }: { sym: string; onClick?: () => void 
     <button onClick={onClick ?? (() => d({ t: 'push', r: { name: 'pair', sym } }))} className="flex w-full items-center gap-3 py-3 text-left">
       <CoinIcon sym={c.sym} color={c.color} size={36} />
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5"><span className="text-[15px] font-medium">{c.sym}</span><span className="text-[12px] text-faint">/ USDT</span>{c.risk && <RiskBadge />}</div>
+        <div className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap"><span className="truncate text-[15px] font-medium">{c.sym}</span><span className="text-[12px] text-faint">/ USDT</span></div>
         <div className="text-[12px] text-faint">Vol {c.vol} USDT</div>
       </div>
       <div className="tnum text-right text-[15px] font-medium">{fmtPrice(c.price)}</div>

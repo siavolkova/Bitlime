@@ -866,7 +866,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge, Sparkline } from '../ui';</code></pre>
+                <pre><code>import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge } from '../ui';</code></pre>
               </div>
           
           
@@ -899,12 +899,11 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               
               <pre><code>const PairRow = () =&gt; (
   &lt;Card className=&quot;divide-y divide-line/70 px-3&quot;&gt;
-    {COINS.slice(0, 4).concat(COINS.filter((c) =&gt; c.risk)).map((c) =&gt; (
+    {COINS.slice(0, 6).map((c) =&gt; (
       &lt;div key={c.sym} className=&quot;flex items-center gap-3 py-3&quot;&gt;
         &lt;CoinIcon sym={c.sym} color={c.color} /&gt;
-        &lt;div className=&quot;flex-1&quot;&gt;&lt;div className=&quot;flex items-center gap-1.5 font-semibold&quot;&gt;{c.sym}&lt;span className=&quot;text-[12px] font-normal text-faint&quot;&gt;/ USDT&lt;/span&gt;{c.risk &amp;&amp; &lt;RiskBadge /&gt;}&lt;/div&gt;&lt;div className=&quot;text-[12px] text-faint&quot;&gt;Vol {c.vol} USDT&lt;/div&gt;&lt;/div&gt;
-        &lt;Sparkline seed={c.sym} up={c.change &gt;= 0} w={56} h={24} /&gt;
-        &lt;div className=&quot;w-[88px] text-right&quot;&gt;&lt;div className=&quot;tnum font-semibold&quot;&gt;{fmtPrice(c.price)}&lt;/div&gt;&lt;Change v={c.change} solid /&gt;&lt;/div&gt;
+        &lt;div className=&quot;min-w-0 flex-1&quot;&gt;&lt;div className=&quot;flex items-center gap-1.5 whitespace-nowrap&quot;&gt;&lt;span className=&quot;text-[15px] font-medium&quot;&gt;{c.sym}&lt;/span&gt;&lt;span className=&quot;text-[12px] text-faint&quot;&gt;/ USDT&lt;/span&gt;{c.risk &amp;&amp; &lt;RiskBadge /&gt;}&lt;/div&gt;&lt;div className=&quot;text-[12px] text-faint&quot;&gt;Vol {c.vol} USDT&lt;/div&gt;&lt;/div&gt;
+        &lt;div className=&quot;tnum text-right text-[15px] font-medium&quot;&gt;{fmtPrice(c.price)}&lt;/div&gt;&lt;Change v={c.change} solid /&gt;
       &lt;/div&gt;
     ))}
   &lt;/Card&gt;
@@ -1629,7 +1628,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge, Sparkline } from '../ui';</code></pre>
+                <pre><code>import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge } from '../ui';</code></pre>
               </div>
           
           
@@ -1662,12 +1661,11 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               
               <pre><code>const PairRow = () =&gt; (
   &lt;Card className=&quot;divide-y divide-line/70 px-3&quot;&gt;
-    {COINS.slice(0, 4).concat(COINS.filter((c) =&gt; c.risk)).map((c) =&gt; (
+    {COINS.slice(0, 6).map((c) =&gt; (
       &lt;div key={c.sym} className=&quot;flex items-center gap-3 py-3&quot;&gt;
         &lt;CoinIcon sym={c.sym} color={c.color} /&gt;
-        &lt;div className=&quot;flex-1&quot;&gt;&lt;div className=&quot;flex items-center gap-1.5 font-semibold&quot;&gt;{c.sym}&lt;span className=&quot;text-[12px] font-normal text-faint&quot;&gt;/ USDT&lt;/span&gt;{c.risk &amp;&amp; &lt;RiskBadge /&gt;}&lt;/div&gt;&lt;div className=&quot;text-[12px] text-faint&quot;&gt;Vol {c.vol} USDT&lt;/div&gt;&lt;/div&gt;
-        &lt;Sparkline seed={c.sym} up={c.change &gt;= 0} w={56} h={24} /&gt;
-        &lt;div className=&quot;w-[88px] text-right&quot;&gt;&lt;div className=&quot;tnum font-semibold&quot;&gt;{fmtPrice(c.price)}&lt;/div&gt;&lt;Change v={c.change} solid /&gt;&lt;/div&gt;
+        &lt;div className=&quot;min-w-0 flex-1&quot;&gt;&lt;div className=&quot;flex items-center gap-1.5 whitespace-nowrap&quot;&gt;&lt;span className=&quot;text-[15px] font-medium&quot;&gt;{c.sym}&lt;/span&gt;&lt;span className=&quot;text-[12px] text-faint&quot;&gt;/ USDT&lt;/span&gt;{c.risk &amp;&amp; &lt;RiskBadge /&gt;}&lt;/div&gt;&lt;div className=&quot;text-[12px] text-faint&quot;&gt;Vol {c.vol} USDT&lt;/div&gt;&lt;/div&gt;
+        &lt;div className=&quot;tnum text-right text-[15px] font-medium&quot;&gt;{fmtPrice(c.price)}&lt;/div&gt;&lt;Change v={c.change} solid /&gt;
       &lt;/div&gt;
     ))}
   &lt;/Card&gt;

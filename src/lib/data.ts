@@ -15,20 +15,25 @@ export const COINS: Coin[] = [
   { sym: 'BTC', name: 'Bitcoin', price: 100965, change: 0.38, vol: '1.24B', color: '#F7931A', sector: 'Layer 1' },
   { sym: 'ETH', name: 'Ethereum', price: 3329.35, change: 0.92, vol: '612.40M', color: '#8C8CF5', sector: 'Layer 1' },
   { sym: 'SOL', name: 'Solana', price: 204.0, change: -1.27, vol: '198.73M', color: '#14F195', sector: 'Solana' },
-  { sym: 'USDC', name: 'USD Coin', price: 1.0, change: 0.0, vol: '402.11M', color: '#2775CA', sector: 'Payments' },
-  { sym: 'TON', name: 'Toncoin', price: 5.82, change: 2.14, vol: '84.20M', color: '#0098EA', sector: 'Layer 1' },
-  { sym: 'ADA', name: 'Cardano', price: 0.8315, change: 2.18, vol: '61.09M', color: '#3468D1', sector: 'Layer 1' },
-  { sym: 'DOT', name: 'Polkadot', price: 3.621, change: 16.66, vol: '19.30M', color: '#E6007A', sector: 'Layer 1' },
-  { sym: 'TAO', name: 'Bittensor', price: 412.36, change: 0.04, vol: '6.04M', color: '#CFD3E6', sector: 'AI' },
   { sym: 'CAT', name: 'Simon’s Cat', price: 0.03512, change: 58.83, vol: '249.85K', color: '#F2B84B', risk: true, sector: 'Meme' },
-  { sym: 'PUMP', name: 'Pump', price: 0.03245, change: -3.71, vol: '19.30M', color: '#5BE39B', risk: true, sector: 'Meme' },
-  { sym: 'ONDO', name: 'Ondo', price: 1.124, change: 4.4, vol: '33.70M', color: '#9DB1FF', sector: 'RWA' },
+  { sym: 'TAO', name: 'Bittensor', price: 412.36, change: 0.04, vol: '6.04M', color: '#CFD3E6', sector: 'AI' },
+  { sym: 'CHESS', name: 'Tranchess', price: 0.31247, change: 2.93, vol: '14.57M', color: '#000', sector: 'Layer 1' },
+  { sym: 'TAC', name: 'TAC', price: 0.011083, change: -1.06, vol: '19.30M', color: '#A23BD1', sector: 'Layer 1' },
+  { sym: 'PUMP', name: 'Pump.fun', price: 0.03245, change: -3.71, vol: '19.30M', color: '#5BE39B', risk: true, sector: 'Solana' },
+  { sym: 'DOT', name: 'Polkadot', price: 3.621, change: 16.66, vol: '19.30M', color: '#E6007A', sector: 'Layer 1' },
+  { sym: 'ORDI', name: 'ORDI', price: 6.355, change: 40.2, vol: '19.30M', color: '#F2C200', sector: 'Meme' },
+  { sym: '0G', name: '0G', price: 3.842, change: -0.16, vol: '8.11M', color: '#7B3FE4', risk: true, sector: 'AI' },
+  { sym: '1000CHEEMS', name: 'Cheems', price: 0.0415, change: 3.42, vol: '4.70M', color: '#C8954B', risk: true, sector: 'Meme' },
+  { sym: 'ADA', name: 'Cardano', price: 0.8315, change: 2.18, vol: '61.09M', color: '#3468D1', sector: 'Layer 1' },
+  { sym: 'AAVE', name: 'Aave', price: 372.362, change: 0.16, vol: '42.30M', color: '#9C8CF5', risk: true, sector: 'RWA' },
+  { sym: 'TON', name: 'Toncoin', price: 5.82, change: 2.14, vol: '84.20M', color: '#0098EA', sector: 'Layer 1' },
+  { sym: 'USDC', name: 'USD Coin', price: 1.0, change: 0.0, vol: '402.11M', color: '#2775CA', sector: 'Payments' },
 ]
 
 export const coin = (sym: string) => COINS.find((c) => c.sym === sym)!
 
 // Beginner-safe starter pairs (no memecoins by default)
-export const STARTER = ['BTC', 'ETH', 'SOL', 'USDC', 'TON', 'ADA']
+export const STARTER = ['BTC', 'SOL', '0G', '1000CHEEMS', 'ADA', 'AAVE']
 
 export type Network = { id: string; name: string; fee: string; min: string; arrival: string; conf: number; recommended?: boolean }
 
@@ -45,9 +50,9 @@ export const networksFor = (sym: string): Network[] =>
     { id: 'native', name: `${coin(sym)?.name ?? sym} network`, fee: 'network fee', min: `0.001 ${sym}`, arrival: '≈ 5 min', conf: 12, recommended: true },
   ]
 
-export const DEPOSIT_COINS = ['USDT', 'BTC', 'ETH', 'SOL', 'TON', 'USDC']
-export const coinMeta = (sym: string) =>
-  sym === 'USDT' ? { sym: 'USDT', name: 'Tether', color: '#26A17B' } : { sym, name: coin(sym)?.name ?? sym, color: coin(sym)?.color ?? '#888' }
+export const DEPOSIT_COINS = ['USDT', 'BTC', 'ETH', 'SOL', 'TON', 'USDC', 'BNB', 'A8', 'AABL', 'AAL', 'AARK', 'AAVE', 'ABBC']
+const EXTRA: Record<string, string> = { USDT: 'Tether', BNB: 'BNB', A8: 'Ancient8', AABL: 'AABL', AAL: 'AutoAir AI', AARK: 'Aark', ABBC: 'ABBC Coin' }
+export const coinMeta = (sym: string) => ({ sym, name: coin(sym)?.name ?? EXTRA[sym] ?? sym, color: coin(sym)?.color ?? '#26A17B' })
 
 export type Stake = { sym: string; apr: number; unstake: string }
 export const STAKES: Stake[] = [

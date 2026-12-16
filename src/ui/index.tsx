@@ -3,9 +3,9 @@ import { Check as CheckIcon, ChevronLeft, ChartColumn, CircleDollarSign, House, 
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 import { candles as mkCandles, fmt, series } from '../lib/data'
 
-// Coin marks from the CC0 cryptocurrency-icons set; coins without a mark get a letter badge
-const ICONS = import.meta.glob('../../node_modules/cryptocurrency-icons/svg/color/{btc,eth,sol,usdc,usdt,ada,dot,bnb}.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
-const iconFor = (sym: string) => Object.entries(ICONS).find(([k]) => k.endsWith(`/${sym.toLowerCase()}.svg`))?.[1]
+// Coin marks exported from the Figma screens (public/coins/*.webp)
+const MARKS = new Set(['btc', 'eth', 'sol', 'cat', 'tao', 'chess', 'tac', 'pump', 'dot', 'ordi', '0g', '1000cheems', 'ada', 'aave', 'a8', 'aabl', 'aal', 'aark', 'abbc', 'bnb', 'ton', 'usdt', 'usdc'])
+const iconFor = (sym: string) => (MARKS.has(sym.toLowerCase()) ? `./coins/${sym.toLowerCase()}.webp` : undefined)
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -141,7 +141,7 @@ export function Change({ v, solid }: { v: number; solid?: boolean }) {
 }
 
 export function RiskBadge() {
-  return <span className="rounded-md bg-risk/15 px-1.5 py-0.5 text-[10px] font-semibold text-risk">High risk</span>
+  return <span className="shrink-0 rounded-md bg-risk/15 px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap text-risk">High risk</span>
 }
 
 /* ---------- Check circle ---------- */

@@ -4,5 +4,6 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.stories.tsx'],
   framework: { name: '@storybook/react-vite', options: {} },
   core: { disableTelemetry: true },
+  staticDirs: ['../public'],
 }
 export default config
