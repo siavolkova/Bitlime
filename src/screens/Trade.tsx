@@ -2,7 +2,7 @@ import { ChartLine, ChevronDown, CircleHelp, Ellipsis, FileText, Play, Search, S
 import { useMemo, useState } from 'react'
 import { coin, COINS, fmt, fmtPrice } from '../lib/data'
 import { useStore } from '../lib/store'
-import { Button, Candles, Card, Change, Chips, CoinIcon, IconButton, RiskBadge, Segmented, Sheet, TextTabs, Tip, TopBar, cx } from '../ui'
+import { BleedChips, BleedTabs, Button, Candles, Card, Change, CoinIcon, IconButton, RiskBadge, Segmented, Sheet, Tip, TopBar, cx } from '../ui'
 import { MarketRow } from './Home'
 
 /* ---------- Order book (static, around the price) ---------- */
@@ -178,9 +178,9 @@ export function Markets() {
         <label className="flex h-11 flex-1 items-center gap-2 rounded-full bg-surface px-4"><Search size={17} className="text-muted" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search pairs" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted" /></label>
         <IconButton label="More" className="h-11 w-11"><Ellipsis size={18} /></IconButton>
       </div>
-      <div className="mt-5"><Chips value={tab} onChange={setTab} options={['Market', 'Favorites', 'Gainers']} /></div>
+      <div className="mt-5"><BleedChips value={tab} onChange={setTab} options={['Market', 'Favorites', 'Gainers']} /></div>
       <div className="mt-4 text-[15px] font-medium text-muted">Spot</div>
-      <div className="mt-2"><TextTabs value={sector} onChange={setSector} options={['All', 'Layer 1', 'Solana', 'RWA', 'Meme', 'AI']} /></div>
+      <div className="mt-2"><BleedTabs value={sector} onChange={setSector} options={['All', 'Layer 1', 'Solana', 'RWA', 'Meme', 'AI']} /></div>
       <Card className="mt-3 divide-y divide-line/70 px-4 pt-1">
         <div className="flex justify-between pt-2 pb-1 text-[12px] text-faint"><span>Trading pairs</span><span className="flex gap-9"><span>Price</span><span>24h change</span></span></div>
         {list.map((c) => <MarketRow key={c.sym} sym={c.sym} />)}

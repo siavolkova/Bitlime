@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-0DlLROT5.js";import{c as n,l as r,t as i}from"./ds-BkaUrFgc.js";import{a,i as o,r as s}from"./_helpers-CQjE-2S-.js";var c,l,u,d;function f(){return(f=e((()=>{i(),a(),c=t(),l={title:`Cards/Coin card`},u={name:`Coin card with chart`,parameters:{docs:{description:{story:`Horizontal cards on Home. The chart colour follows the change: green when up, orange when down. Popular coin tile (no chart) is on the Data tab.`}}},render:()=>c.jsxs(s,{children:[c.jsxs(`div`,{className:`flex gap-3 overflow-x-auto`,children:[c.jsx(n,{sym:`BTC`,name:`Bitcoin`,icon:o(`BTC`,28),price:`100,965.00`,change:.38}),c.jsx(n,{sym:`SOL`,name:`Solana`,icon:o(`SOL`,28),price:`204.00`,change:-1.27,seed:`SOL2`})]}),c.jsxs(`div`,{className:`grid grid-cols-3 gap-2`,children:[c.jsx(r,{sym:`BTC`,icon:o(`BTC`,20),price:`100,965.0`,change:.38}),c.jsx(r,{sym:`ETH`,icon:o(`ETH`,20),price:`3,329.35`,change:.92}),c.jsx(r,{sym:`SOL`,icon:o(`SOL`,20),price:`204.00`,change:-1.27})]})]})},d=[`Coins`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  name: 'Coin card with chart',
+  parameters: { docs: { description: { story: 'Horizontal cards on Home. The chart colour follows the change: green when up, orange when down. Popular coin tile (no chart) is on the Data tab.' } } },
+  render: () => (
+    <Stack>
+      <div className="flex gap-3 overflow-x-auto"><CoinCard sym="BTC" name="Bitcoin" icon={coin('BTC', 28)} price="100,965.00" change={0.38} /><CoinCard sym="SOL" name="Solana" icon={coin('SOL', 28)} price="204.00" change={-1.27} seed="SOL2" /></div>
+      <div className="grid grid-cols-3 gap-2"><CoinTile sym="BTC" icon={coin('BTC', 20)} price="100,965.0" change={0.38} /><CoinTile sym="ETH" icon={coin('ETH', 20)} price="3,329.35" change={0.92} /><CoinTile sym="SOL" icon={coin('SOL', 20)} price="204.00" change={-1.27} /></div>
+    </Stack>
+  ),
+}`,...u.parameters?.docs?.source}}}})))()}f();export{u as Coins,d as __namedExportsOrder,l as default};

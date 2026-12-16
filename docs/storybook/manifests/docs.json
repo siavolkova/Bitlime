@@ -1,0 +1,13 @@
+{
+  "v": 0,
+  "docs": {
+    "overview--docs": {
+      "id": "overview--docs",
+      "name": "Docs",
+      "path": "./src/stories/Overview.mdx",
+      "title": "Overview",
+      "content": "import { Meta } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"Overview\" />\n\n# Bitlime design system\n\nThe components of the Bitlime crypto app, rebuilt in React from the 45 screens of the case. Everything here is used in the [live prototype](../).\n\n**Dark navy base, one lime signal.** Lime marks the one thing to do next: the main button, a selected item, focus, a recommended option. Green and orange are only for prices going up or down; red only for risk.\n\n## How to read it\n\n- **Foundations**: colours, type and radii measured from the screens.\n- **Buttons, Badges, Inputs, Selection, Navigation**: the building blocks. Each has a Playground with controls and a page of variants and states.\n- **Cards** and **Charts**: the bigger pieces made from them.\n- **Overlays**: first-time tips and bottom sheets.\n\nUnder each example a caption says which screen it comes from.\n\n## States\n\nThe states drawn in the mockups are shown as they are: default, selected, focused, error, disabled, highlighted under a tip. **Pressed** is not in the mockups; it is added for the live prototype and marked “not in mockups” wherever it appears.\n\n## Built with\n\nReact 19 · TypeScript · Tailwind CSS 4 (tokens in `@theme`) · Motion · Lucide · Storybook\n",
+      "summary": "# Bitlime design system The components of the Bitlime crypto app, rebuilt in React from th..."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-0DlLROT5.js";import{D as n,P as r,j as i,t as a}from"./ds-BkaUrFgc.js";import{a as o,r as s,t as c}from"./_helpers-CQjE-2S-.js";var l,u,d,f;function p(){return(p=e((()=>{a(),o(),l=t(),u={title:`Charts/Market sentiment`},d={name:`Market sentiment`,render:()=>l.jsxs(s,{children:[l.jsx(c,{used:`Fear & Greed index`,children:l.jsxs(`div`,{className:`flex items-center justify-between rounded-[20px] bg-surface p-4`,children:[l.jsxs(`div`,{className:`max-w-[180px]`,children:[l.jsx(`div`,{className:`text-[14px] font-medium`,children:`Fear & Greed index`}),l.jsx(`div`,{className:`mt-1 text-[11px] text-muted`,children:`0 — extreme fear, 100 — extreme greed. Today buyers are more active than sellers.`})]}),l.jsx(i,{value:62})]})}),l.jsx(c,{used:`Distribution of price changes`,children:l.jsx(r,{left:324,right:112})}),l.jsx(c,{used:`Order book buy / sell pressure`,children:l.jsx(n,{buy:55})})]})},f=[`Sentiment`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  name: 'Market sentiment',
+  render: () => (
+    <Stack>
+      <Note used="Fear & Greed index"><div className="flex items-center justify-between rounded-[20px] bg-surface p-4"><div className="max-w-[180px]"><div className="text-[14px] font-medium">Fear & Greed index</div><div className="mt-1 text-[11px] text-muted">0 — extreme fear, 100 — extreme greed. Today buyers are more active than sellers.</div></div><Gauge value={62} /></div></Note>
+      <Note used="Distribution of price changes"><SplitBar left={324} right={112} /></Note>
+      <Note used="Order book buy / sell pressure"><BookRatio buy={55} /></Note>
+    </Stack>
+  ),
+}`,...d.parameters?.docs?.source}}}})))()}p();export{d as Sentiment,f as __namedExportsOrder,u as default};

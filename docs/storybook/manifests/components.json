@@ -1,9 +1,36 @@
 {
   "v": 0,
   "components": {
-    "components-button": {
-      "id": "components-button",
-      "path": "./src/stories/Button.stories.tsx",
+    "foundations-tokens": {
+      "id": "foundations-tokens",
+      "path": "./src/stories/Foundations.stories.tsx",
+      "name": "Colors",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Colors\" component.\nsrc/stories/Foundations.stories.tsx: (34:0)\n> 34 | const meta = { title: 'Foundations/Tokens', component: Colors, parameters: { wide: true, docs: { description: { component: 'Colours, type and radii measured from the Bitlime screens. Dark navy base, one lime signal.' } } } } satisfies Meta<typeof Colors>\n     | ^\n\n./src/stories/Foundations.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst COLORS = [\n  ['bg', 'Background', '#0C1020', 'Page'], ['surface', 'Surface', '#19203B', 'Cards, fields, secondary buttons'], ['elevated', 'Elevated', '#212C4D', 'Tab bar, chips inside cards, disabled'],\n  ['line', 'Line', '#2A3558', 'Dividers, empty steps'], ['lime', 'Brand lime', '#D5F24D', 'Primary action, selection, focus'], ['up', 'Price up', '#A0DE28', 'Growth, Buy side, Active'],\n  ['down', 'Price down', '#F86832', 'Fall, Sell, errors'], ['risk', 'Risk', '#F2555A', 'High risk'], ['ink', 'Ink', '#EEF2FF', 'Text, active chip, tip'], ['muted', 'Muted', '#A9B3D1', 'Secondary text'], ['faint', 'Faint', '#6F7A9C', 'Placeholders, disabled text'],\n]\nconst TINTS = [['lime/15', 'Lime badge', 'bg-lime/15'], ['up/15', 'Up pill', 'bg-up/15'], ['down/15', 'Down pill, Log out', 'bg-down/15'], ['risk/15', 'High risk', 'bg-risk/15']]\nconst TYPE = [\n  ['Balance', 'text-[50px] font-medium tracking-[-0.03em]', '13,453 $'], ['Screen title', 'text-[32px] font-medium', 'Staking'], ['Section', 'text-[24px] font-medium', 'Markets'],\n  ['Card title', 'text-[17px] font-medium', 'Your first steps'], ['Button', 'text-[16px] font-semibold', 'Registration'], ['Body', 'text-[14px]', 'Verify your identity'], ['Caption', 'text-[12px] text-muted', 'Vol 1.24B USDT'], ['Micro', 'text-[10px] text-muted', 'Available after verification'],\n]\nconst RADII = [['Pill', 'rounded-full', 'Buttons, fields, chips, rows'], ['28', 'rounded-[28px]', 'Balance card, sheets'], ['24', 'rounded-[24px]', 'List cards'], ['20', 'rounded-[20px]', 'Coin, news, lesson cards'], ['12', 'rounded-[12px]', 'Trade fields, code cells'], ['8', 'rounded-lg', 'Change pill']]\n\nfunction Colors() {\n  return (\n    <div className=\"space-y-6\">\n      <div className=\"grid grid-cols-3 gap-3\">\n        {COLORS.map(([t, n, h, u]) => (\n          <div key={t} className=\"overflow-hidden rounded-2xl border border-white/5 bg-surface\"><div className=\"h-14\" style={{ background: h }} /><div className=\"p-3 text-[12px]\"><div className=\"font-semibold\">{n}</div><div className=\"text-muted\">{h} · {t}</div><div className=\"mt-1 text-faint\">{u}</div></div></div>\n        ))}\n      </div>\n      <div className=\"grid grid-cols-4 gap-3\">{TINTS.map(([t, u, c]) => <div key={t} className=\"rounded-2xl bg-surface p-3 text-[12px]\"><div className={`h-8 rounded-lg ${c}`} /><div className=\"mt-2 font-semibold\">{t}</div><div className=\"text-faint\">{u}</div></div>)}</div>\n    </div>\n  )\n}\nfunction Type() {\n  return <div className=\"space-y-3\">{TYPE.map(([n, c, t]) => <div key={n} className=\"flex items-baseline gap-4\"><span className=\"w-28 shrink-0 text-[11px] text-faint\">{n}<br />{c.match(/\\d+px/)?.[0]}</span><span className={c}>{t}</span></div>)}<p className=\"pt-2 text-[12px] text-muted\">Manrope for everything. Numbers use tabular figures so prices line up.</p></div>\n}\nfunction Radii() {\n  return <div className=\"grid grid-cols-3 gap-3\">{RADII.map(([n, c, u]) => <div key={n} className=\"text-[12px]\"><div className={`h-16 border border-lime/50 bg-surface ${c}`} /><div className=\"mt-2 font-semibold\">{n}</div><div className=\"text-faint\">{u}</div></div>)}</div>\n}\n\nconst meta = { title: 'Foundations/Tokens', component: Colors, parameters: { wide: true, docs: { description: { component: 'Colours, type and radii measured from the Bitlime screens. Dark navy base, one lime signal.' } } } } satisfies Meta<typeof Colors>\nexport default meta\ntype S = StoryObj<typeof meta>\nexport const Palette: S = {}\nexport const Typography: S = { render: () => <Type /> }\nexport const Radius: S = { render: () => <Radii /> }\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-tokens--palette",
+          "name": "Palette",
+          "snippet": "const Palette = () => <Colors />;"
+        },
+        {
+          "id": "foundations-tokens--typography",
+          "name": "Typography",
+          "snippet": "const Typography = () => <Type />;"
+        },
+        {
+          "id": "foundations-tokens--radius",
+          "name": "Radius",
+          "snippet": "const Radius = () => <Radii />;"
+        }
+      ]
+    },
+    "buttons-button": {
+      "id": "buttons-button",
+      "path": "./src/stories/Buttons.stories.tsx",
       "name": "Button",
       "jsDocTags": {},
       "error": {
@@ -12,37 +39,224 @@
       },
       "stories": [
         {
-          "id": "components-button--primary",
-          "name": "Primary",
-          "snippet": "const Primary = () => (\n  <Button variant=\"primary\" size=\"lg\" block>\n    Registration\n  </Button>\n);"
+          "id": "buttons-button--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Button\n    variant=\"primary\"\n    size=\"lg\"\n    block\n    disabled={false}\n    highlighted={false}\n    chevron={false}\n  >\n    Registration\n  </Button>\n);"
         },
         {
-          "id": "components-button--secondary",
-          "name": "Secondary",
-          "snippet": "const Secondary = () => (\n  <Button variant=\"secondary\" size=\"lg\" block>\n    Back to Main\n  </Button>\n);"
+          "id": "buttons-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <Stack>\n    <Note used=\"Registration, Confirm, Continue, Trade, Next lesson, Confirm transfer, Return to services\"><Button block>Registration</Button></Note>\n    <Note used=\"Back to Main, Skip, More pairs, All markets, Add other trading pairs\"><Button block variant=\"secondary\">Back to Main</Button></Note>\n    <Note used=\"Earn and Trade in a coin card, Good / Bad after a P2P order\"><Row><Button size=\"sm\" variant=\"tonal\" className=\"flex-1\">Earn</Button><Button size=\"sm\" variant=\"tonal\" className=\"flex-1\">Trade</Button></Row></Note>\n    <Note used=\"Send and Transfer on the balance card\"><div className=\"rounded-[24px] bg-[linear-gradient(160deg,#2A3563,#1E2545)] p-4\"><Row><Button size=\"md\" className=\"flex-1\">Deposit</Button><Button size=\"md\" variant=\"dim\" className=\"flex-1\">Send</Button><Button size=\"md\" variant=\"dim\" className=\"flex-1\">Transfer</Button></Row></div></Note>\n    <Note used=\"Buy and Sell on the trade form\"><Row><Button size=\"md\" className=\"flex-1\">Buy</Button><Button size=\"md\" variant=\"sell\" className=\"flex-1\">Sell</Button></Row></Note>\n    <Note used=\"Log out next to Change account\"><Row><Button size=\"md\" variant=\"destructive\" className=\"flex-1\">Log out</Button><Button size=\"md\" variant=\"secondary\" className=\"flex-1\">Change account</Button></Row></Note>\n    <Note used=\"Next and Got it on a first-time tip\"><div className=\"flex justify-end rounded-2xl bg-ink p-3\"><Button size=\"sm\" variant=\"inverse\">Got it</Button></div></Note>\n    <Note used=\"Update quote, Use email code instead, Log in · Cancel order, Skip tips\"><Row><Button variant=\"link\" size=\"sm\">Update quote</Button><Button variant=\"quiet\" size=\"sm\">Cancel order</Button></Row></Note>\n  </Stack>\n);"
         },
         {
-          "id": "components-button--ghost",
-          "name": "Ghost",
-          "snippet": "const Ghost = () => <Button variant=\"ghost\" size=\"lg\" block>Skip tips</Button>;"
+          "id": "buttons-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <Stack>\n    <Note used=\"lg 52 · full-width actions at the bottom of a screen\"><Button block>Continue</Button></Note>\n    <Note used=\"md 44 · half-width pairs: Stake more / Unstake, Buy · demo\"><Row><Button size=\"md\" className=\"flex-1\">Stake more</Button><Button size=\"md\" variant=\"secondary\" className=\"flex-1\">Unstake</Button></Row></Note>\n    <Note used=\"sm 32 · inside cards: Start, Continue, Buy from a seller\"><Row><Button size=\"sm\">Start</Button><Button size=\"sm\">Continue</Button><Button size=\"sm\">Buy</Button></Row></Note>\n    <Note used=\"xs 28 · small actions: Cancel on an open order\"><Row><Button size=\"xs\" variant=\"tonal\">Cancel</Button></Row></Note>\n  </Stack>\n);"
         },
         {
-          "id": "components-button--with-icon",
+          "id": "buttons-button--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <Stack>\n    {(['primary', 'secondary'] as const).map((v) => (\n      <div key={v} className=\"grid grid-cols-2 gap-3\">\n        <Note used=\"Default\"><Button block variant={v} size=\"md\">Confirm</Button></Note>\n        <Note used=\"Pressed · not in mockups\"><Button block variant={v} size=\"md\" forceState=\"pressed\">Confirm</Button></Note>\n        <Note used=\"Disabled · Preliminary result\"><Button block variant={v} size=\"md\" disabled>Preliminary result</Button></Note>\n        <Note used=\"Highlighted · I've paid under a tip\"><Button block variant={v} size=\"md\" highlighted>I’ve paid</Button></Note>\n      </div>\n    ))}\n  </Stack>\n);"
+        },
+        {
+          "id": "buttons-button--with-icon",
           "name": "With Icon",
-          "snippet": "const WithIcon = () => (\n  <Button variant=\"primary\" size=\"md\" block>\n    <><Plus size={16} />Deposit</>\n  </Button>\n);"
+          "snippet": "const WithIcon = () => (\n  <Stack>\n    <Note used=\"Share on the deposit address screen\"><Button block icon={<Share2 size={16} />}>Share</Button></Note>\n    <Note used=\"Conversion history on the success screen\"><Button block variant=\"secondary\" icon={<History size={16} />}>Conversion history</Button></Note>\n    <Note used=\"Add other trading pairs\"><Button block variant=\"secondary\" icon={<span className=\"grid h-4 w-4 place-items-center rounded-full bg-ink text-bg\"><Plus size={11} strokeWidth={3} /></span>}>Add other trading pairs</Button></Note>\n    <Note used=\"More pairs, All markets: chevron after the label\"><Button block variant=\"secondary\" chevron>All markets</Button></Note>\n  </Stack>\n);"
         },
         {
-          "id": "components-button--disabled",
-          "name": "Disabled",
-          "snippet": "const Disabled = () => (\n  <Button variant=\"primary\" size=\"lg\" block disabled>\n    Continue\n  </Button>\n);"
+          "id": "buttons-button--social-sign-in",
+          "name": "Social Sign In",
+          "snippet": "const SocialSignIn = () => (\n  <Stack>\n    <Button block variant=\"secondary\" icon={<SocialMark.google />} className=\"font-normal\">Sign in with Google</Button>\n    <Button block variant=\"secondary\" icon={<SocialMark.apple />} className=\"font-normal\">Sign in with Apple</Button>\n    <Button block variant=\"secondary\" icon={<SocialMark.telegram />} className=\"font-normal\">Sign in with Telegram</Button>\n  </Stack>\n);"
         }
       ],
-      "import": "import { Button } from '../ui';\nimport { Plus } from 'lucide-react';"
+      "import": "import { Button, SocialMark } from '../ui/ds';\nimport { History, Plus, Share2 } from 'lucide-react';\nimport { Note, Row, Stack } from './_helpers';"
     },
-    "components-inputs": {
-      "id": "components-inputs",
+    "buttons-chip-button": {
+      "id": "buttons-chip-button",
+      "path": "./src/stories/ChipButton.stories.tsx",
+      "name": "Chipbutton",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/ChipButton.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Buttons/Chip button' } satisfies Meta\n    | ^\n\n./src/stories/ChipButton.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { ChipButton } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Buttons/Chip button' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Chip: S = {\n  name: 'Chip button',\n  parameters: { docs: { description: { story: 'Small action shaped like a chip. Cancel all turns orange when there are open orders.' } } },\n  render: () => (\n    <Stack>\n      <Note used=\"No open orders\"><ChipButton>Cancel all</ChipButton></Note>\n      <Note used=\"Open orders (1)\"><ChipButton active>Cancel all</ChipButton></Note>\n      <Note used=\"Exit on the demo banner\"><ChipButton tone=\"elevated\">Exit</ChipButton></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "buttons-chip-button--chip",
+          "name": "Chip button",
+          "snippet": "const Chip = () => (\n  <Stack>\n    <Note used=\"No open orders\"><ChipButton>Cancel all</ChipButton></Note>\n    <Note used=\"Open orders (1)\"><ChipButton active>Cancel all</ChipButton></Note>\n    <Note used=\"Exit on the demo banner\"><ChipButton tone=\"elevated\">Exit</ChipButton></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { ChipButton } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "buttons-icon-button": {
+      "id": "buttons-icon-button",
+      "path": "./src/stories/IconButton.stories.tsx",
+      "name": "Iconbutton",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/IconButton.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Buttons/Icon button' } satisfies Meta\n    | ^\n\n./src/stories/IconButton.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { ChevronLeft, History, CircleHelp, X } from 'lucide-react'\nimport { IconButton } from '../ui/ds'\nimport { Row } from './_helpers'\n\nconst meta = { title: 'Buttons/Icon button' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Icon: S = {\n  name: 'Icon button',\n  parameters: { docs: { description: { story: 'Round 40 (top bar) and 32 (inside sheets) buttons.' } } },\n  render: () => (\n    <Row>\n      <IconButton label=\"Back\"><ChevronLeft size={20} /></IconButton>\n      <IconButton label=\"History\"><History size={18} /></IconButton>\n      <IconButton label=\"Help\"><CircleHelp size={18} /></IconButton>\n      <IconButton label=\"Close\" size=\"sm\" tone=\"elevated\"><X size={16} /></IconButton>\n    </Row>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "buttons-icon-button--icon",
+          "name": "Icon button",
+          "snippet": "const Icon = () => (\n  <Row>\n    <IconButton label=\"Back\"><ChevronLeft size={20} /></IconButton>\n    <IconButton label=\"History\"><History size={18} /></IconButton>\n    <IconButton label=\"Help\"><CircleHelp size={18} /></IconButton>\n    <IconButton label=\"Close\" size=\"sm\" tone=\"elevated\"><X size={16} /></IconButton>\n  </Row>\n);"
+        }
+      ],
+      "import": "import { ChevronLeft, CircleHelp, History, X } from 'lucide-react';\nimport { IconButton } from '../ui/ds';\nimport { Row } from './_helpers';"
+    },
+    "badges-badge": {
+      "id": "badges-badge",
+      "path": "./src/stories/Badges.stories.tsx",
+      "name": "Badge",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "badges-badge--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Badge tone=\"lime\" size=\"md\" shape=\"pill\" solid={false}>\n    Start\n  </Badge>\n);"
+        },
+        {
+          "id": "badges-badge--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n  <Stack>\n    <Note used=\"Neutral · Done on a lesson, Standard VIP level, payment methods\"><Row><Badge>Done</Badge><Badge>Standard</Badge><Badge>Revolut</Badge></Row></Note>\n    <Note used=\"Lime · Start, 1 of 4, Recommended, Verified, Low fee, In progress\"><Row><Badge tone=\"lime\">Start</Badge><Badge tone=\"lime\">1 of 4</Badge><Badge tone=\"lime\" size=\"sm\">Recommended</Badge><Badge tone=\"lime\" size=\"sm\" icon=\"check\">Verified</Badge></Row></Note>\n    <Note used=\"Up / warn · staking status Active, Activating\"><Row><Badge tone=\"up\" size=\"sm\">Active</Badge><Badge tone=\"warn\" size=\"sm\">Activating</Badge></Row></Note>\n    <Note used=\"Risk · High risk next to a ticker (tag shape)\"><Row><Badge tone=\"risk\" size=\"sm\" shape=\"tag\">High risk</Badge></Row></Note>\n    <Note used=\"Solid · DEMO next to the pair in demo mode\"><Row><Badge solid size=\"sm\" shape=\"tag\">DEMO</Badge></Row></Note>\n  </Stack>\n);"
+        },
+        {
+          "id": "badges-badge--lesson-status",
+          "name": "Start → Done",
+          "snippet": "const LessonStatus = () => <Row><span className=\"text-[12px] text-muted\">4 min</span><Badge tone=\"lime\">Start</Badge><span className=\"mx-3 text-faint\">→</span><span className=\"text-[12px] text-muted\">2 min</span><Badge>Done</Badge></Row>;"
+        },
+        {
+          "id": "badges-badge--status",
+          "name": "Status dot",
+          "snippet": "const Status = () => <Stack gap=\"gap-3\"><StatusDot tone=\"up\">Staked</StatusDot><StatusDot tone=\"warn\">Activating</StatusDot><StatusDot tone=\"off\">Earning rewards</StatusDot></Stack>;"
+        }
+      ],
+      "import": "import { Badge, StatusDot } from '../ui/ds';\nimport { Note, Row, Stack } from './_helpers';"
+    },
+    "badges-price-change": {
+      "id": "badges-price-change",
+      "path": "./src/stories/PriceChange.stories.tsx",
+      "name": "Pricechange",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/PriceChange.stories.tsx: (5:0)\n> 5 | const meta = { title: 'Badges/Price change' } satisfies Meta\n    | ^\n\n./src/stories/PriceChange.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { ChangePill, GainChip } from '../ui/ds'\nimport { Note, Row, Stack } from './_helpers'\n\nconst meta = { title: 'Badges/Price change' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const PriceChange: S = {\n  name: 'Price change',\n  parameters: { docs: { description: { story: 'Solid pill (78×32) in market rows; plain coloured text under a price; arrow chip under the balance.' } } },\n  render: () => (\n    <Stack>\n      <Note used=\"Market rows\"><Row><ChangePill v={0.38} /><ChangePill v={-1.27} /><ChangePill v={58.83} /></Row></Note>\n      <Note used=\"Under a price: starter pairs, coin cards\"><Row><ChangePill v={0.66} solid={false} /><ChangePill v={-0.16} solid={false} /></Row></Note>\n      <Note used=\"Under the balance\"><Row><GainChip v={3.2} /><GainChip v={-1.4} /></Row></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "badges-price-change--price-change",
+          "name": "Price change",
+          "snippet": "const PriceChange = () => (\n  <Stack>\n    <Note used=\"Market rows\"><Row><ChangePill v={0.38} /><ChangePill v={-1.27} /><ChangePill v={58.83} /></Row></Note>\n    <Note used=\"Under a price: starter pairs, coin cards\"><Row><ChangePill v={0.66} solid={false} /><ChangePill v={-0.16} solid={false} /></Row></Note>\n    <Note used=\"Under the balance\"><Row><GainChip v={3.2} /><GainChip v={-1.4} /></Row></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { ChangePill, GainChip } from '../ui/ds';\nimport { Note, Row, Stack } from './_helpers';"
+    },
+    "inputs-address": {
+      "id": "inputs-address",
+      "path": "./src/stories/Address.stories.tsx",
+      "name": "Address",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Address.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Inputs/Address' } satisfies Meta\n    | ^\n\n./src/stories/Address.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { AddressField } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Inputs/Address' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Address: S = {\n  render: () => (\n    <Stack>\n      <Note used=\"Send USDT\"><AddressField value=\"TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\" /></Note>\n      <Note used=\"Highlighted under the first-withdrawal tip\"><AddressField value=\"TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\" highlighted /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "inputs-address--address",
+          "name": "Address",
+          "snippet": "const Address = () => (\n  <Stack>\n    <Note used=\"Send USDT\"><AddressField value=\"TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\" /></Note>\n    <Note used=\"Highlighted under the first-withdrawal tip\"><AddressField value=\"TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE\" highlighted /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { AddressField } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "inputs-amount": {
+      "id": "inputs-amount",
+      "path": "./src/stories/Amount.stories.tsx",
+      "name": "Amount",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Amount.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Inputs/Amount' } satisfies Meta\n    | ^\n\n./src/stories/Amount.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { useState } from 'react'\nimport { AmountField, Badge, PercentChips } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Inputs/Amount' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Amount: S = {\n  name: 'Amount',\n  parameters: { docs: { description: { story: 'Big number with a unit, a side action and a hint line. Stake amount and P2P “I want to pay”. Percent chips go under it.' } } },\n  render: () => {\n    const [p, setP] = useState('75%')\n    return (\n      <Stack>\n        <Note used=\"Stake SOL\"><AmountField label=\"Amount\" value=\"10\" unit=\"SOL\" action={<Badge tone=\"lime\">Max</Badge>} hint=\"Available 12.40 SOL · min 0.01 SOL\" /></Note>\n        <PercentChips value={p} onChange={setP} />\n        <Note used=\"P2P · I want to pay\"><AmountField label=\"I want to pay\" value=\"100\" action={<Badge>EUR ▾</Badge>} hint=\"≈ 107.40 USDT at the best price\" /></Note>\n        <Note used=\"Error\"><AmountField label=\"Amount\" value=\"0.001\" unit=\"SOL\" error=\"Minimum amount is 0.01 SOL\" /></Note>\n      </Stack>\n    )\n  },\n}\n"
+      },
+      "stories": [
+        {
+          "id": "inputs-amount--amount",
+          "name": "Amount",
+          "snippet": "const Amount = () => {\n  const [p, setP] = useState('75%')\n  return (\n    <Stack>\n      <Note used=\"Stake SOL\"><AmountField label=\"Amount\" value=\"10\" unit=\"SOL\" action={<Badge tone=\"lime\">Max</Badge>} hint=\"Available 12.40 SOL · min 0.01 SOL\" /></Note>\n      <PercentChips value={p} onChange={setP} />\n      <Note used=\"P2P · I want to pay\"><AmountField label=\"I want to pay\" value=\"100\" action={<Badge>EUR ▾</Badge>} hint=\"≈ 107.40 USDT at the best price\" /></Note>\n      <Note used=\"Error\"><AmountField label=\"Amount\" value=\"0.001\" unit=\"SOL\" error=\"Minimum amount is 0.01 SOL\" /></Note>\n    </Stack>\n  )\n};"
+        }
+      ],
+      "import": "import { AmountField, Badge, PercentChips } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "inputs-code": {
+      "id": "inputs-code",
+      "path": "./src/stories/Code.stories.tsx",
+      "name": "Code",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Code.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Inputs/Code' } satisfies Meta\n    | ^\n\n./src/stories/Code.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { OtpInput } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Inputs/Code' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Code: S = {\n  name: 'Code (6 digits)',\n  render: () => (\n    <Stack>\n      <Note used=\"Typing: the next cell has a lime ring\"><OtpInput value=\"481\" /></Note>\n      <Note used=\"Complete\"><OtpInput value=\"481920\" /></Note>\n      <Note used=\"Wrong code\"><OtpInput value=\"481920\" error /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "inputs-code--code",
+          "name": "Code (6 digits)",
+          "snippet": "const Code = () => (\n  <Stack>\n    <Note used=\"Typing: the next cell has a lime ring\"><OtpInput value=\"481\" /></Note>\n    <Note used=\"Complete\"><OtpInput value=\"481920\" /></Note>\n    <Note used=\"Wrong code\"><OtpInput value=\"481920\" error /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { OtpInput } from '../ui/ds';"
+    },
+    "inputs-from-and-to": {
+      "id": "inputs-from-and-to",
+      "path": "./src/stories/FromAndTo.stories.tsx",
+      "name": "Fromandto",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/FromAndTo.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Inputs/From and to' } satisfies Meta\n    | ^\n\n./src/stories/FromAndTo.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { SwapButton, SwapSide, TokenSelect } from '../ui/ds'\nimport { Note, Stack, coin } from './_helpers'\n\nconst meta = { title: 'Inputs/From and to' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Swap: S = {\n  name: 'From / To',\n  parameters: { docs: { description: { story: 'Conversion and Transfer. Each side has a coin or account picker; the round button swaps them.' } } },\n  render: () => (\n    <Stack>\n      <div>\n        <SwapSide side=\"From\" available=\"Available: 10,214.37 USDT\" onMax={() => {}} picker={<TokenSelect icon={coin('USDT', 28)} label=\"USDT\" />} value=\"500\" />\n        <SwapButton />\n        <SwapSide side=\"To\" picker={<TokenSelect icon={coin('BTC', 28)} label=\"BTC\" />} value=\"0.004952\" />\n      </div>\n      <Note used=\"Error · amount below the minimum\">\n        <div>\n          <SwapSide side=\"From\" available=\"Available: 10,214.37 USDT\" onMax={() => {}} picker={<TokenSelect icon={coin('USDT', 28)} label=\"USDT\" />} value=\"2\" error=\"Minimum amount is 5 USDT\" />\n          <SwapButton />\n          <SwapSide side=\"To\" picker={<TokenSelect icon={coin('BTC', 28)} label=\"BTC\" />} value=\"0.0000198\" approx />\n        </div>\n      </Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "inputs-from-and-to--swap",
+          "name": "From / To",
+          "snippet": "const Swap = () => (\n  <Stack>\n    <div>\n      <SwapSide side=\"From\" available=\"Available: 10,214.37 USDT\" onMax={() => {}} picker={<TokenSelect icon={coin('USDT', 28)} label=\"USDT\" />} value=\"500\" />\n      <SwapButton />\n      <SwapSide side=\"To\" picker={<TokenSelect icon={coin('BTC', 28)} label=\"BTC\" />} value=\"0.004952\" />\n    </div>\n    <Note used=\"Error · amount below the minimum\">\n      <div>\n        <SwapSide side=\"From\" available=\"Available: 10,214.37 USDT\" onMax={() => {}} picker={<TokenSelect icon={coin('USDT', 28)} label=\"USDT\" />} value=\"2\" error=\"Minimum amount is 5 USDT\" />\n        <SwapButton />\n        <SwapSide side=\"To\" picker={<TokenSelect icon={coin('BTC', 28)} label=\"BTC\" />} value=\"0.0000198\" approx />\n      </div>\n    </Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { SwapButton, SwapSide, TokenSelect } from '../ui/ds';"
+    },
+    "inputs-search-and-select": {
+      "id": "inputs-search-and-select",
+      "path": "./src/stories/SearchAndSelect.stories.tsx",
+      "name": "Searchandselect",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/SearchAndSelect.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Inputs/Search and select' } satisfies Meta\n    | ^\n\n./src/stories/SearchAndSelect.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { SearchField, Select } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Inputs/Search and select' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Search: S = { render: () => <Note used=\"Search pairs, Search coin\"><SearchField placeholder=\"Search pairs\" /></Note> }\n\nexport const SelectField: S = {\n  name: 'Select',\n  render: () => (\n    <Stack>\n      <Note used=\"Country / region of residence\"><Select label=\"Country/region of residence\" value=\"Germany\" /></Note>\n      <Note used=\"Open\"><Select label=\"Country/region of residence\" value=\"Germany\" open /></Note>\n      <Note used=\"Order type on the trade form (small)\"><Select size=\"sm\" value=\"Limit\" /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "inputs-search-and-select--search",
+          "name": "Search",
+          "snippet": "const Search = () => <Note used=\"Search pairs, Search coin\"><SearchField placeholder=\"Search pairs\" /></Note>;"
+        },
+        {
+          "id": "inputs-search-and-select--select-field",
+          "name": "Select",
+          "snippet": "const SelectField = () => (\n  <Stack>\n    <Note used=\"Country / region of residence\"><Select label=\"Country/region of residence\" value=\"Germany\" /></Note>\n    <Note used=\"Open\"><Select label=\"Country/region of residence\" value=\"Germany\" open /></Note>\n    <Note used=\"Order type on the trade form (small)\"><Select size=\"sm\" value=\"Limit\" /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { SearchField, Select } from '../ui/ds';"
+    },
+    "inputs-text-field": {
+      "id": "inputs-text-field",
       "path": "./src/stories/Inputs.stories.tsx",
-      "name": "Field",
+      "name": "TextField",
       "jsDocTags": {},
       "error": {
         "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
@@ -50,47 +264,40 @@
       },
       "stories": [
         {
-          "id": "components-inputs--default",
-          "name": "Default",
-          "snippet": "const Default = () => <Field label=\"Email\" placeholder=\"name@example.com\" />;"
+          "id": "inputs-text-field--playground",
+          "name": "Playground",
+          "snippet": "const Playground = (a) => { const [v, setV] = useState(String(a.value ?? '')); return <TextField {...a} value={v} onChange={(e) => setV(e.target.value)} /> };"
         },
         {
-          "id": "components-inputs--filled",
-          "name": "Filled",
-          "snippet": "const Filled = () => <Field label=\"Email\" defaultValue=\"alex@example.com\" />;"
-        },
-        {
-          "id": "components-inputs--error",
-          "name": "Error",
-          "snippet": "const Error = () => (\n  <Field\n    label=\"Email\"\n    defaultValue=\"alex@example\"\n    error=\"This doesn’t look like an email. Check for typos\"\n  />\n);"
-        },
-        {
-          "id": "components-inputs--with-suffix",
-          "name": "With Suffix",
-          "snippet": "const WithSuffix = () => (\n  <Field\n    label=\"Amount\"\n    defaultValue=\"100\"\n    suffix=\"USDT\"\n    hint=\"Available: 500.00 USDT\"\n  />\n);"
-        },
-        {
-          "id": "components-inputs--disabled",
-          "name": "Disabled",
-          "snippet": "const Disabled = () => (\n  <Field label=\"Email\" defaultValue=\"alex@example.com\" disabled />\n);"
-        },
-        {
-          "id": "components-inputs--segmented-control",
-          "name": "Segmented Control",
-          "snippet": "const SegmentedControl = () => {\n  const [v, setV] = useState<'buy' | 'sell'>('buy')\n  return <Segmented value={v} onChange={setV} options={[{ v: 'buy', label: 'Buy' }, { v: 'sell', label: 'Sell' }]} />\n};"
-        },
-        {
-          "id": "components-inputs--filter-chips",
-          "name": "Filter Chips",
-          "snippet": "const FilterChips = () => {\n  const [v, setV] = useState<'All' | 'Layer 1' | 'Solana' | 'Meme' | 'AI'>('All')\n  return <Chips value={v} onChange={setV} options={['All', 'Layer 1', 'Solana', 'Meme', 'AI']} />\n};"
+          "id": "inputs-text-field--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <Stack>\n    <Note used=\"Empty\"><TextField label=\"Email / Phone Number\" placeholder=\"name@mail.com\" /></Note>\n    <Note used=\"Focused\"><TextField label=\"Email / Phone Number\" defaultValue=\"leo.hart@\" state=\"focus\" /></Note>\n    <Note used=\"Filled\"><TextField label=\"Email / Phone Number\" defaultValue=\"leo.hart@mail.com\" /></Note>\n    <Note used=\"Error · sign-up screen\"><TextField label=\"Email / Phone Number\" value=\"leo.hart@mail\" clearable readOnly error=\"Check your email or phone number — something’s not right\" /></Note>\n    <Note used=\"Password with show / hide and a hint\"><TextField label=\"Password\" type=\"password\" defaultValue=\"secret123\" password hint=\"At least 8 characters, one number and one letter\" /></Note>\n  </Stack>\n);"
         }
       ],
-      "import": "import { Chips, Field, Segmented } from '../ui';"
+      "import": "import { Note, Stack } from './_helpers';\nimport { TextField } from '../ui/ds';"
     },
-    "components-market-data": {
-      "id": "components-market-data",
-      "path": "./src/stories/Market.stories.tsx",
-      "name": "Change",
+    "inputs-trade-fields": {
+      "id": "inputs-trade-fields",
+      "path": "./src/stories/TradeFields.stories.tsx",
+      "name": "Tradefields",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/TradeFields.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Inputs/Trade fields' } satisfies Meta\n    | ^\n\n./src/stories/TradeFields.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { TradeField } from '../ui/ds'\nimport { Stack } from './_helpers'\n\nconst meta = { title: 'Inputs/Trade fields' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Trade: S = {\n  name: 'Trade fields',\n  parameters: { docs: { description: { story: 'Compact fields of the trade form: label inside, unit on the right. Focus is drawn when a tip points at the field.' } } },\n  render: () => (\n    <div className=\"w-[170px]\">\n      <Stack gap=\"gap-2\">\n        <TradeField label=\"Purchase price (USDT)\" value=\"100,952.49\" suffixButton={<span className=\"grid h-10 w-10 place-items-center rounded-[12px] bg-surface text-[11px] font-semibold\">BBO</span>} />\n        <TradeField label=\"Purchase price (USDT)\" value=\"100,952.49\" state=\"focus\" />\n        <TradeField placeholder=\"Quantity\" unit=\"BTC\" />\n        <TradeField placeholder=\"Order volume\" unit=\"USDT\" />\n      </Stack>\n    </div>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "inputs-trade-fields--trade",
+          "name": "Trade fields",
+          "snippet": "const Trade = () => (\n  <div className=\"w-[170px]\">\n    <Stack gap=\"gap-2\">\n      <TradeField label=\"Purchase price (USDT)\" value=\"100,952.49\" suffixButton={<span className=\"grid h-10 w-10 place-items-center rounded-[12px] bg-surface text-[11px] font-semibold\">BBO</span>} />\n      <TradeField label=\"Purchase price (USDT)\" value=\"100,952.49\" state=\"focus\" />\n      <TradeField placeholder=\"Quantity\" unit=\"BTC\" />\n      <TradeField placeholder=\"Order volume\" unit=\"USDT\" />\n    </Stack>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Stack } from './_helpers';\nimport { TradeField } from '../ui/ds';"
+    },
+    "selection-check-circle": {
+      "id": "selection-check-circle",
+      "path": "./src/stories/Selection.stories.tsx",
+      "name": "CheckCircle",
       "jsDocTags": {},
       "error": {
         "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
@@ -98,35 +305,492 @@
       },
       "stories": [
         {
-          "id": "components-market-data--price-change",
-          "name": "Price Change",
-          "snippet": "const PriceChange = () => <Change v={2.18} solid />;"
+          "id": "selection-check-circle--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <CheckCircle state=\"checked\" size={26} />;"
         },
         {
-          "id": "components-market-data--price-change-down",
-          "name": "Price Change Down",
-          "snippet": "const PriceChangeDown = () => <Change v={-1.27} solid />;"
-        },
-        {
-          "id": "components-market-data--pair-row",
-          "name": "Pair Row",
-          "snippet": "const PairRow = () => (\n  <Card className=\"divide-y divide-line/70 px-3\">\n    {COINS.slice(0, 6).map((c) => (\n      <div key={c.sym} className=\"flex items-center gap-3 py-3\">\n        <CoinIcon sym={c.sym} color={c.color} />\n        <div className=\"min-w-0 flex-1\"><div className=\"flex items-center gap-1.5 whitespace-nowrap\"><span className=\"text-[15px] font-medium\">{c.sym}</span><span className=\"text-[12px] text-faint\">/ USDT</span>{c.risk && <RiskBadge />}</div><div className=\"text-[12px] text-faint\">Vol {c.vol} USDT</div></div>\n        <div className=\"tnum text-right text-[15px] font-medium\">{fmtPrice(c.price)}</div><Change v={c.change} solid />\n      </div>\n    ))}\n  </Card>\n);"
-        },
-        {
-          "id": "components-market-data--starter-pair-selection",
-          "name": "Starter Pair Selection",
-          "snippet": "const StarterPairSelection = () => (\n  <div className=\"space-y-2\">\n    {['BTC', 'ETH'].map((s, i) => { const c = COINS.find((x) => x.sym === s)!; return (\n      <div key={s} className={`flex items-center gap-3 rounded-2xl p-3 ${i === 0 ? 'bg-elevated ring-1 ring-lime/40' : 'bg-surface'}`}><CoinIcon sym={s} color={c.color} size={34} /><span className=\"flex-1 font-semibold\">{s}</span><CheckCircle on={i === 0} /></div>\n    ) })}\n  </div>\n);"
-        },
-        {
-          "id": "components-market-data--candle-chart",
-          "name": "Candle Chart",
-          "snippet": "const CandleChart = () => <Card className=\"p-2\"><Candles seed=\"BTC1h\" /></Card>;"
+          "id": "selection-check-circle--all-states",
+          "name": "States",
+          "snippet": "const AllStates = () => (\n  <Row>\n    {(['checked', 'unchecked', 'current', 'locked'] as const).map((s) => <Note key={s} used={s}><CheckCircle state={s} /></Note>)}\n  </Row>\n);"
         }
       ],
-      "import": "import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge } from '../ui';"
+      "import": "import { CheckCircle } from '../ui/ds';\nimport { Note, Row } from './_helpers';"
     },
-    "components-overlays": {
-      "id": "components-overlays",
+    "selection-checkbox": {
+      "id": "selection-checkbox",
+      "path": "./src/stories/Checkbox.stories.tsx",
+      "name": "Checkbox",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "selection-checkbox--checkbox-story",
+          "name": "Checkbox",
+          "snippet": "const CheckboxStory = () => {\n  const [a, setA] = useState(true), [b, setB] = useState(false)\n  return <Stack gap=\"gap-3\"><Checkbox checked={a} onChange={setA} label=\"TP/SL\" /><Checkbox checked={b} onChange={setB} label=\"Iceberg\" /><Checkbox checked={false} label=\"I agree to Bitlime’s Terms of Use and Privacy Policy\" /></Stack>\n};"
+        }
+      ],
+      "import": "import { Checkbox } from '../ui/ds';\nimport { Stack } from './_helpers';"
+    },
+    "selection-filter-chips": {
+      "id": "selection-filter-chips",
+      "path": "./src/stories/FilterChips.stories.tsx",
+      "name": "Filterchips",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/FilterChips.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Selection/Filter chips' } satisfies Meta\n    | ^\n\n./src/stories/FilterChips.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { useState } from 'react'\nimport { Chips } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Selection/Filter chips' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const ChipsStory: S = {\n  name: 'Filter chips',\n  render: () => {\n    const [a, setA] = useState('Popular'), [b, setB] = useState('All'), [c, setC] = useState('All methods')\n    return (\n      <Stack>\n        <Note used=\"Favorites · Popular · New on Home and Markets\"><Chips value={a} onChange={setA} options={['Favorites', 'Popular', 'New', 'Active coins']} /></Note>\n        <Note used=\"Sector filter (soft)\"><Chips tone=\"soft\" size=\"sm\" value={b} onChange={setB} options={['All', 'Solana', 'RWA', 'Meme', 'Payments', 'AI']} /></Note>\n        <Note used=\"Payment methods (small)\"><Chips size=\"sm\" value={c} onChange={setC} options={['All methods', 'Revolut', 'Bank card', 'SEPA']} /></Note>\n      </Stack>\n    )\n  },\n}\n"
+      },
+      "stories": [
+        {
+          "id": "selection-filter-chips--chips-story",
+          "name": "Filter chips",
+          "snippet": "const ChipsStory = () => {\n  const [a, setA] = useState('Popular'), [b, setB] = useState('All'), [c, setC] = useState('All methods')\n  return (\n    <Stack>\n      <Note used=\"Favorites · Popular · New on Home and Markets\"><Chips value={a} onChange={setA} options={['Favorites', 'Popular', 'New', 'Active coins']} /></Note>\n      <Note used=\"Sector filter (soft)\"><Chips tone=\"soft\" size=\"sm\" value={b} onChange={setB} options={['All', 'Solana', 'RWA', 'Meme', 'Payments', 'AI']} /></Note>\n      <Note used=\"Payment methods (small)\"><Chips size=\"sm\" value={c} onChange={setC} options={['All methods', 'Revolut', 'Bank card', 'SEPA']} /></Note>\n    </Stack>\n  )\n};"
+        }
+      ],
+      "import": "import { Chips } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "selection-progress-and-slider": {
+      "id": "selection-progress-and-slider",
+      "path": "./src/stories/ProgressAndSlider.stories.tsx",
+      "name": "Progressandslider",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/ProgressAndSlider.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Selection/Progress and slider' } satisfies Meta\n    | ^\n\n./src/stories/ProgressAndSlider.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { useState } from 'react'\nimport { Slider, StepProgress } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Selection/Progress and slider' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Progress: S = {\n  render: () => <Stack><Note used=\"Your first steps · 1 of 4\"><StepProgress total={4} done={1} /></Note><Note used=\"Lesson 3 of 6\"><StepProgress total={6} done={3} /></Note></Stack>,\n}\n\nexport const SliderStory: S = { name: 'Slider', render: () => { const [v, setV] = useState(25); return <Note used=\"Amount slider on the trade form\"><Slider value={v} onChange={setV} /></Note> } }\n"
+      },
+      "stories": [
+        {
+          "id": "selection-progress-and-slider--progress",
+          "name": "Progress",
+          "snippet": "const Progress = () => <Stack><Note used=\"Your first steps · 1 of 4\"><StepProgress total={4} done={1} /></Note><Note used=\"Lesson 3 of 6\"><StepProgress total={6} done={3} /></Note></Stack>;"
+        },
+        {
+          "id": "selection-progress-and-slider--slider-story",
+          "name": "Slider",
+          "snippet": "const SliderStory = () => { const [v, setV] = useState(25); return <Note used=\"Amount slider on the trade form\"><Slider value={v} onChange={setV} /></Note> };"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { Slider, StepProgress } from '../ui/ds';"
+    },
+    "selection-radio": {
+      "id": "selection-radio",
+      "path": "./src/stories/Radio.stories.tsx",
+      "name": "Radio",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Radio.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Selection/Radio' } satisfies Meta\n    | ^\n\n./src/stories/Radio.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { useState } from 'react'\nimport { RadioRow } from '../ui/ds'\nimport { Stack } from './_helpers'\n\nconst meta = { title: 'Selection/Radio' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Radio: S = {\n  name: 'Radio row',\n  parameters: { docs: { description: { story: 'One of many: document type in verification.' } } },\n  render: () => {\n    const [v, setV] = useState('Passport')\n    return <Stack gap=\"gap-2.5\" >{['Passport', 'ID card', 'Driver’s license', 'Residence permit'].map((t) => <RadioRow key={t} label={t} selected={v === t} onSelect={() => setV(t)} />)}</Stack>\n  },\n}\n"
+      },
+      "stories": [
+        {
+          "id": "selection-radio--radio",
+          "name": "Radio row",
+          "snippet": "const Radio = () => {\n  const [v, setV] = useState('Passport')\n  return <Stack gap=\"gap-2.5\" >{['Passport', 'ID card', 'Driver’s license', 'Residence permit'].map((t) => <RadioRow key={t} label={t} selected={v === t} onSelect={() => setV(t)} />)}</Stack>\n};"
+        }
+      ],
+      "import": "import { RadioRow } from '../ui/ds';\nimport { Stack } from './_helpers';"
+    },
+    "selection-segmented": {
+      "id": "selection-segmented",
+      "path": "./src/stories/Segmented.stories.tsx",
+      "name": "Segmented",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "selection-segmented--segmented-story",
+          "name": "Segmented",
+          "snippet": "const SegmentedStory = () => {\n  const [a, setA] = useState('buy'), [b, setB] = useState('trade'), [c, setC] = useState('spot')\n  return (\n    <Stack>\n      <Note used=\"Buy / Sell on the P2P screen\"><Segmented value={a} onChange={setA} options={[{ v: 'buy', label: 'Buy' }, { v: 'sell', label: 'Sell' }]} /></Note>\n      <Note used=\"Chart / Trade\"><Segmented tone=\"dark\" value={b} onChange={setB} options={[{ v: 'chart', label: 'Chart' }, { v: 'trade', label: 'Trade' }]} /></Note>\n      <Note used=\"Spot / Derivative (small)\"><div className=\"w-[150px]\"><Segmented size=\"sm\" tone=\"dark\" value={c} onChange={setC} options={[{ v: 'spot', label: 'Spot' }, { v: 'der', label: 'Derivative' }]} /></div></Note>\n    </Stack>\n  )\n};"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { Segmented } from '../ui/ds';"
+    },
+    "selection-text-tabs": {
+      "id": "selection-text-tabs",
+      "path": "./src/stories/TextTabs.stories.tsx",
+      "name": "Texttabs",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/TextTabs.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Selection/Text tabs' } satisfies Meta\n    | ^\n\n./src/stories/TextTabs.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { useState } from 'react'\nimport { TextTabs } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Selection/Text tabs' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Tabs: S = {\n  name: 'Text tabs',\n  render: () => {\n    const [a, setA] = useState('Account'), [b, setB] = useState('Price')\n    return (\n      <Stack>\n        <Note used=\"Cryptocurrency / Account on Assets\"><TextTabs value={a} onChange={setA} options={['Cryptocurrency', 'Account']} /></Note>\n        <Note used=\"Pair page sections (small)\"><TextTabs size=\"sm\" value={b} onChange={setB} options={['Price', 'Information', 'Trade data', 'Audit', 'Analytics']} /></Note>\n      </Stack>\n    )\n  },\n}\n"
+      },
+      "stories": [
+        {
+          "id": "selection-text-tabs--tabs",
+          "name": "Text tabs",
+          "snippet": "const Tabs = () => {\n  const [a, setA] = useState('Account'), [b, setB] = useState('Price')\n  return (\n    <Stack>\n      <Note used=\"Cryptocurrency / Account on Assets\"><TextTabs value={a} onChange={setA} options={['Cryptocurrency', 'Account']} /></Note>\n      <Note used=\"Pair page sections (small)\"><TextTabs size=\"sm\" value={b} onChange={setB} options={['Price', 'Information', 'Trade data', 'Audit', 'Analytics']} /></Note>\n    </Stack>\n  )\n};"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { TextTabs } from '../ui/ds';"
+    },
+    "selection-toggle": {
+      "id": "selection-toggle",
+      "path": "./src/stories/Toggle.stories.tsx",
+      "name": "Toggle",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "selection-toggle--switch",
+          "name": "Toggle",
+          "snippet": "const Switch = () => {\n  const [a, setA] = useState(true), [b, setB] = useState(false)\n  return <Stack gap=\"gap-3\"><Row><Toggle on={a} onChange={setA} label=\"Auto-compound\" /><span className=\"text-[13px]\">Auto-compound · on</span></Row><Row><Toggle on={b} onChange={setB} label=\"Hide account\" /><span className=\"text-[13px]\">Hide account · off</span></Row></Stack>\n};"
+        }
+      ],
+      "import": "import { Row, Stack } from './_helpers';\nimport { Toggle } from '../ui/ds';"
+    },
+    "navigation-tab-bar": {
+      "id": "navigation-tab-bar",
+      "path": "./src/stories/Navigation.stories.tsx",
+      "name": "TabBar",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "navigation-tab-bar--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <TabBar active=\"home\" floating={false} />;"
+        },
+        {
+          "id": "navigation-tab-bar--every-active-tab",
+          "name": "Each section active",
+          "snippet": "const EveryActiveTab = () => (\n  <Stack gap=\"gap-4\">\n    {(['home', 'markets', 'trade', 'earn', 'assets'] as const).map((t) => <Note key={t} used={{ home: 'Main', markets: 'Markets', trade: 'Trade', earn: 'Earn', assets: 'Assets' }[t]}><TabBar active={t} floating={false} /></Note>)}\n  </Stack>\n);"
+        },
+        {
+          "id": "navigation-tab-bar--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => { const [t, setT] = useState<TabId>('trade'); return <TabBar active={t} onChange={setT} floating={false} /> };"
+        }
+      ],
+      "import": "import { Note, Stack } from './_helpers';\nimport { TabBar } from '../ui/ds';"
+    },
+    "navigation-top-bar": {
+      "id": "navigation-top-bar",
+      "path": "./src/stories/TopBar.stories.tsx",
+      "name": "Topbar",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/TopBar.stories.tsx: (7:0)\n> 7 | const meta = { title: 'Navigation/Top bar' } satisfies Meta\n    | ^\n\n./src/stories/TopBar.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { History } from 'lucide-react'\nimport { HomeHeader, IconButton, TopBar } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Navigation/Top bar' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const TopBars: S = {\n  name: 'Top bar',\n  render: () => (\n    <Stack>\n      <Note used=\"Inner screen: back, title, history\"><TopBar title=\"Stake SOL\" onBack={() => {}} right={<IconButton label=\"History\"><History size={18} /></IconButton>} /></Note>\n      <Note used=\"Home header: profile, logo, search, scan\"><HomeHeader /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "navigation-top-bar--top-bars",
+          "name": "Top bar",
+          "snippet": "const TopBars = () => (\n  <Stack>\n    <Note used=\"Inner screen: back, title, history\"><TopBar title=\"Stake SOL\" onBack={() => {}} right={<IconButton label=\"History\"><History size={18} /></IconButton>} /></Note>\n    <Note used=\"Home header: profile, logo, search, scan\"><HomeHeader /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { History } from 'lucide-react';\nimport { HomeHeader, IconButton, TopBar } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "cards-balance-card": {
+      "id": "cards-balance-card",
+      "path": "./src/stories/BalanceCard.stories.tsx",
+      "name": "Balancecard",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/BalanceCard.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/Balance card' } satisfies Meta\n    | ^\n\n./src/stories/BalanceCard.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { BalanceCard } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Cards/Balance card' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Balance: S = {\n  name: 'Balance card',\n  parameters: { docs: { description: { story: 'Six variants: guest (blurred, reward, Registration), home, assets, with a chart, with the asset split, and hidden.' } } },\n  render: () => (\n    <Stack>\n      <Note used=\"Guest · before sign-up\"><BalanceCard variant=\"guest\" amount=\"1,000.00\" /></Note>\n      <Note used=\"Home\"><BalanceCard variant=\"home\" /></Note>\n      <Note used=\"Assets · Review\"><BalanceCard variant=\"assets\" amount=\"13,453.00\" /></Note>\n      <Note used=\"Assets · chart\"><BalanceCard variant=\"chart\" amount=\"13,453.00\" /></Note>\n      <Note used=\"Assets · distribution\"><BalanceCard variant=\"distribution\" amount=\"13,453.00\" /></Note>\n      <Note used=\"Assets · hidden balance\"><BalanceCard variant=\"hidden\" /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "cards-balance-card--balance",
+          "name": "Balance card",
+          "snippet": "const Balance = () => (\n  <Stack>\n    <Note used=\"Guest · before sign-up\"><BalanceCard variant=\"guest\" amount=\"1,000.00\" /></Note>\n    <Note used=\"Home\"><BalanceCard variant=\"home\" /></Note>\n    <Note used=\"Assets · Review\"><BalanceCard variant=\"assets\" amount=\"13,453.00\" /></Note>\n    <Note used=\"Assets · chart\"><BalanceCard variant=\"chart\" amount=\"13,453.00\" /></Note>\n    <Note used=\"Assets · distribution\"><BalanceCard variant=\"distribution\" amount=\"13,453.00\" /></Note>\n    <Note used=\"Assets · hidden balance\"><BalanceCard variant=\"hidden\" /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { BalanceCard } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "cards-banner": {
+      "id": "cards-banner",
+      "path": "./src/stories/Banner.stories.tsx",
+      "name": "Banner",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "cards-banner--banners",
+          "name": "Banners",
+          "snippet": "const Banners = () => (\n  <Stack gap=\"gap-3\">\n    <Note used=\"Demo mode on Trade\"><Banner icon={<Play size={12} fill=\"currentColor\" />} title=\"Demo mode\" text=\"Practice balance: 1,000 USDT · no real money\" action={<ChipButton tone=\"elevated\">Exit</ChipButton>} /></Note>\n    <Note used=\"New to crypto? on Buy / P2P\"><Banner tone=\"lime\" title=\"New to crypto? Start with P2P\" text=\"Buy USDT with a bank card from verified sellers. Bitlime holds the crypto until your payment is confirmed.\" link=\"How P2P works · 2 min\" /></Note>\n    <Note used=\"VIP status on Profile\"><Banner icon={<Crown size={14} />} title=\"Deposit 25,000 USDT and get VIP status!\" action={<Button size=\"sm\">Deposit</Button>} /></Note>\n    <Note used=\"Highlighted under a tip\"><Banner tone=\"outline\" icon={<Lock size={13} />} title=\"Unstaking takes ~2 days. Staked SOL can’t be traded.\" /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { Banner, Button, ChipButton } from '../ui/ds';\nimport { Crown, Lock, Play } from 'lucide-react';\nimport { Note, Stack } from './_helpers';"
+    },
+    "cards-coin-card": {
+      "id": "cards-coin-card",
+      "path": "./src/stories/CoinCard.stories.tsx",
+      "name": "Coincard",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/CoinCard.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/Coin card' } satisfies Meta\n    | ^\n\n./src/stories/CoinCard.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { CoinCard, CoinTile } from '../ui/ds'\nimport { Stack, coin } from './_helpers'\n\nconst meta = { title: 'Cards/Coin card' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Coins: S = {\n  name: 'Coin card with chart',\n  parameters: { docs: { description: { story: 'Horizontal cards on Home. The chart colour follows the change: green when up, orange when down. Popular coin tile (no chart) is on the Data tab.' } } },\n  render: () => (\n    <Stack>\n      <div className=\"flex gap-3 overflow-x-auto\"><CoinCard sym=\"BTC\" name=\"Bitcoin\" icon={coin('BTC', 28)} price=\"100,965.00\" change={0.38} /><CoinCard sym=\"SOL\" name=\"Solana\" icon={coin('SOL', 28)} price=\"204.00\" change={-1.27} seed=\"SOL2\" /></div>\n      <div className=\"grid grid-cols-3 gap-2\"><CoinTile sym=\"BTC\" icon={coin('BTC', 20)} price=\"100,965.0\" change={0.38} /><CoinTile sym=\"ETH\" icon={coin('ETH', 20)} price=\"3,329.35\" change={0.92} /><CoinTile sym=\"SOL\" icon={coin('SOL', 20)} price=\"204.00\" change={-1.27} /></div>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "cards-coin-card--coins",
+          "name": "Coin card with chart",
+          "snippet": "const Coins = () => (\n  <Stack>\n    <div className=\"flex gap-3 overflow-x-auto\"><CoinCard sym=\"BTC\" name=\"Bitcoin\" icon={coin('BTC', 28)} price=\"100,965.00\" change={0.38} /><CoinCard sym=\"SOL\" name=\"Solana\" icon={coin('SOL', 28)} price=\"204.00\" change={-1.27} seed=\"SOL2\" /></div>\n    <div className=\"grid grid-cols-3 gap-2\"><CoinTile sym=\"BTC\" icon={coin('BTC', 20)} price=\"100,965.0\" change={0.38} /><CoinTile sym=\"ETH\" icon={coin('ETH', 20)} price=\"3,329.35\" change={0.92} /><CoinTile sym=\"SOL\" icon={coin('SOL', 20)} price=\"204.00\" change={-1.27} /></div>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { CoinCard, CoinTile } from '../ui/ds';\nimport { Stack } from './_helpers';"
+    },
+    "cards-details-and-lists": {
+      "id": "cards-details-and-lists",
+      "path": "./src/stories/DetailsAndLists.stories.tsx",
+      "name": "Detailsandlists",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/DetailsAndLists.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/Details and lists' } satisfies Meta\n    | ^\n\n./src/stories/DetailsAndLists.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { DetailRows, ListRow, Badge } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Cards/Details and lists' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Details: S = {\n  name: 'Details and lists',\n  render: () => (\n    <Stack>\n      <Note used=\"Confirmation, deposit credited, staking estimate\"><DetailRows rows={[{ k: 'Network', v: 'Tron (TRC20)' }, { k: 'Confirmations', v: '1 / 1', tone: 'lime' }, { k: 'Time', v: 'Nov 4, 11:03' }, { k: 'TxID', v: '8f3a…c21e' }]} /></Note>\n      <Note used=\"Settings, account information, accounts\">\n        <div className=\"divide-y divide-white/[.07] rounded-[24px] bg-surface px-4\">\n          <ListRow label=\"Verification\" value={<Badge tone=\"lime\" size=\"sm\" icon=\"check\">Verified</Badge>} />\n          <ListRow label=\"Language\" value=\"English\" />\n          <ListRow label=\"Spot\" value=\"10,214.37 $\" />\n          <ListRow label=\"Disable account\" sub=\"Temporarily block logins and trading\" danger />\n        </div>\n      </Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "cards-details-and-lists--details",
+          "name": "Details and lists",
+          "snippet": "const Details = () => (\n  <Stack>\n    <Note used=\"Confirmation, deposit credited, staking estimate\"><DetailRows rows={[{ k: 'Network', v: 'Tron (TRC20)' }, { k: 'Confirmations', v: '1 / 1', tone: 'lime' }, { k: 'Time', v: 'Nov 4, 11:03' }, { k: 'TxID', v: '8f3a…c21e' }]} /></Note>\n    <Note used=\"Settings, account information, accounts\">\n      <div className=\"divide-y divide-white/[.07] rounded-[24px] bg-surface px-4\">\n        <ListRow label=\"Verification\" value={<Badge tone=\"lime\" size=\"sm\" icon=\"check\">Verified</Badge>} />\n        <ListRow label=\"Language\" value=\"English\" />\n        <ListRow label=\"Spot\" value=\"10,214.37 $\" />\n        <ListRow label=\"Disable account\" sub=\"Temporarily block logins and trading\" danger />\n      </div>\n    </Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { Badge, DetailRows, ListRow } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "cards-earn-and-assets": {
+      "id": "cards-earn-and-assets",
+      "path": "./src/stories/EarnAndAssets.stories.tsx",
+      "name": "Earnandassets",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/EarnAndAssets.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/Earn and assets' } satisfies Meta\n    | ^\n\n./src/stories/EarnAndAssets.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { AssetCard, PositionRow, StakeRow } from '../ui/ds'\nimport { Stack, coin } from './_helpers'\n\nconst meta = { title: 'Cards/Earn and assets' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Earn: S = {\n  render: () => (\n    <Stack gap=\"gap-3\">\n      <PositionRow icon={coin('ETH', 32)} amount=\"0.36 ETH\" sub=\"3.1% APR · rewards +0.0021 ETH\" status=\"active\" />\n      <PositionRow icon={coin('SOL', 32)} amount=\"10 SOL\" sub=\"6.8% APR · rewards +0 SOL\" status=\"activating\" />\n      <div className=\"rounded-[24px] bg-surface px-4\"><StakeRow icon={coin('SOL', 32)} sym=\"SOL\" name=\"Solana\" apr={6.8} unstake=\"~2 days\" /><StakeRow icon={coin('DOT', 32)} sym=\"DOT\" name=\"Polkadot\" apr={11.5} unstake=\"28 days\" /></div>\n    </Stack>\n  ),\n}\n\nexport const Asset: S = { name: 'Asset card', render: () => <AssetCard icon={coin('BTC', 32)} sym=\"BTC\" name=\"Bitcoin\" amount=\"0.06021483\" usd=\"6,079.59 $\" pnl=\"+108.67 $ (+1.82%)\" avg=\"94,210.55 $\" /> }\n"
+      },
+      "stories": [
+        {
+          "id": "cards-earn-and-assets--earn",
+          "name": "Earn",
+          "snippet": "const Earn = () => (\n  <Stack gap=\"gap-3\">\n    <PositionRow icon={coin('ETH', 32)} amount=\"0.36 ETH\" sub=\"3.1% APR · rewards +0.0021 ETH\" status=\"active\" />\n    <PositionRow icon={coin('SOL', 32)} amount=\"10 SOL\" sub=\"6.8% APR · rewards +0 SOL\" status=\"activating\" />\n    <div className=\"rounded-[24px] bg-surface px-4\"><StakeRow icon={coin('SOL', 32)} sym=\"SOL\" name=\"Solana\" apr={6.8} unstake=\"~2 days\" /><StakeRow icon={coin('DOT', 32)} sym=\"DOT\" name=\"Polkadot\" apr={11.5} unstake=\"28 days\" /></div>\n  </Stack>\n);"
+        },
+        {
+          "id": "cards-earn-and-assets--asset",
+          "name": "Asset card",
+          "snippet": "const Asset = () => <AssetCard icon={coin('BTC', 32)} sym=\"BTC\" name=\"Bitcoin\" amount=\"0.06021483\" usd=\"6,079.59 $\" pnl=\"+108.67 $ (+1.82%)\" avg=\"94,210.55 $\" />;"
+        }
+      ],
+      "import": "import { AssetCard, PositionRow, StakeRow } from '../ui/ds';\nimport { Stack } from './_helpers';"
+    },
+    "cards-learning": {
+      "id": "cards-learning",
+      "path": "./src/stories/Learning.stories.tsx",
+      "name": "Learning",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Learning.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/Learning' } satisfies Meta\n    | ^\n\n./src/stories/Learning.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { Gift, GraduationCap, LayoutGrid, TrendingUp, Wallet } from 'lucide-react'\nimport { ChecklistItem, LessonCard, QuickAction, StepProgress, Badge } from '../ui/ds'\n\nconst meta = { title: 'Cards/Learning' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Lessons: S = {\n  name: 'Lesson card',\n  parameters: { docs: { description: { story: 'Status switches the badge and the icon colour: lime for Start, grey for Done.' } } },\n  render: () => <div className=\"flex gap-3 overflow-x-auto\"><LessonCard title=\"What is cryptocurrency?\" minutes={2} status=\"done\" /><LessonCard title=\"Why networks matter\" minutes={4} status=\"start\" /></div>,\n}\n\nexport const Checklist: S = {\n  name: 'First steps checklist',\n  render: () => (\n    <div className=\"rounded-[24px] bg-surface p-5\">\n      <div className=\"flex items-center justify-between\"><span className=\"text-[17px] font-medium\">Your first steps</span><Badge tone=\"lime\">1 of 4</Badge></div>\n      <div className=\"mt-3\"><StepProgress total={4} done={1} /></div>\n      <div className=\"mt-2\">\n        <ChecklistItem state=\"done\" title=\"Create an account\" sub=\"Done\" />\n        <ChecklistItem state=\"current\" title=\"Verify your identity\" sub=\"3 min · unlocks deposits\" />\n        <ChecklistItem state=\"next\" title=\"Try a demo trade\" sub=\"1,000 practice USDT, no risk\" />\n        <ChecklistItem state=\"locked\" title=\"Make your first deposit\" sub=\"Available after verification\" />\n      </div>\n    </div>\n  ),\n}\n\nexport const QuickActions: S = {\n  name: 'Quick actions',\n  render: () => <div className=\"flex justify-between\"><QuickAction icon={<GraduationCap size={20} />} label=\"Education\" /><QuickAction icon={<Gift size={20} />} label=\"Bonus\" /><QuickAction icon={<Wallet size={20} />} label=\"Wallet\" /><QuickAction icon={<TrendingUp size={20} />} label=\"Earn\" /><QuickAction icon={<LayoutGrid size={20} />} label=\"More\" /></div>,\n}\n"
+      },
+      "stories": [
+        {
+          "id": "cards-learning--lessons",
+          "name": "Lesson card",
+          "snippet": "const Lessons = () => <div className=\"flex gap-3 overflow-x-auto\"><LessonCard title=\"What is cryptocurrency?\" minutes={2} status=\"done\" /><LessonCard title=\"Why networks matter\" minutes={4} status=\"start\" /></div>;"
+        },
+        {
+          "id": "cards-learning--checklist",
+          "name": "First steps checklist",
+          "snippet": "const Checklist = () => (\n  <div className=\"rounded-[24px] bg-surface p-5\">\n    <div className=\"flex items-center justify-between\"><span className=\"text-[17px] font-medium\">Your first steps</span><Badge tone=\"lime\">1 of 4</Badge></div>\n    <div className=\"mt-3\"><StepProgress total={4} done={1} /></div>\n    <div className=\"mt-2\">\n      <ChecklistItem state=\"done\" title=\"Create an account\" sub=\"Done\" />\n      <ChecklistItem state=\"current\" title=\"Verify your identity\" sub=\"3 min · unlocks deposits\" />\n      <ChecklistItem state=\"next\" title=\"Try a demo trade\" sub=\"1,000 practice USDT, no risk\" />\n      <ChecklistItem state=\"locked\" title=\"Make your first deposit\" sub=\"Available after verification\" />\n    </div>\n  </div>\n);"
+        },
+        {
+          "id": "cards-learning--quick-actions",
+          "name": "Quick actions",
+          "snippet": "const QuickActions = () => <div className=\"flex justify-between\"><QuickAction icon={<GraduationCap size={20} />} label=\"Education\" /><QuickAction icon={<Gift size={20} />} label=\"Bonus\" /><QuickAction icon={<Wallet size={20} />} label=\"Wallet\" /><QuickAction icon={<TrendingUp size={20} />} label=\"Earn\" /><QuickAction icon={<LayoutGrid size={20} />} label=\"More\" /></div>;"
+        }
+      ],
+      "import": "import { Badge, ChecklistItem, LessonCard, QuickAction, StepProgress } from '../ui/ds';\nimport { Gift, GraduationCap, LayoutGrid, TrendingUp, Wallet } from 'lucide-react';"
+    },
+    "cards-news": {
+      "id": "cards-news",
+      "path": "./src/stories/News.stories.tsx",
+      "name": "News",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/News.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/News' } satisfies Meta\n    | ^\n\n./src/stories/News.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { NewsCard, NewsTicker, SectionHeader } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Cards/News' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const News: S = {\n  render: () => (\n    <Stack gap=\"gap-3\">\n      <SectionHeader title=\"News\" aside=\"July 18, 2026\" />\n      <NewsCard img=\"./news/n1.webp\" title=\"Bitcoin (BTC) dips below 101,000 USDT, still up 0.66% in 24h\" />\n      <NewsCard img=\"./news/n2.webp\" title=\"Daily boosts on Bitlime\" />\n      <NewsCard img=\"./news/n3.webp\" title=\"The Altcoin Season Index rose to 45 (BTC +0.13%)\" />\n      <Note used=\"One-line news strip on the guest Home\"><NewsTicker text=\"Bitcoin (BTC) dips below 101,000 USDT, still up 0.66% in 24h\" date=\"Jul 18\" /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "cards-news--news",
+          "name": "News",
+          "snippet": "const News = () => (\n  <Stack gap=\"gap-3\">\n    <SectionHeader title=\"News\" aside=\"July 18, 2026\" />\n    <NewsCard img=\"./news/n1.webp\" title=\"Bitcoin (BTC) dips below 101,000 USDT, still up 0.66% in 24h\" />\n    <NewsCard img=\"./news/n2.webp\" title=\"Daily boosts on Bitlime\" />\n    <NewsCard img=\"./news/n3.webp\" title=\"The Altcoin Season Index rose to 45 (BTC +0.13%)\" />\n    <Note used=\"One-line news strip on the guest Home\"><NewsTicker text=\"Bitcoin (BTC) dips below 101,000 USDT, still up 0.66% in 24h\" date=\"Jul 18\" /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { NewsCard, NewsTicker, SectionHeader } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "cards-p2p-and-orders": {
+      "id": "cards-p2p-and-orders",
+      "path": "./src/stories/P2PAndOrders.stories.tsx",
+      "name": "P2Pandorders",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/P2PAndOrders.stories.tsx: (6:0)\n> 6 | const meta = { title: 'Cards/P2P and orders' } satisfies Meta\n    | ^\n\n./src/stories/P2PAndOrders.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { NetworkCard, OrderCard, SellerCard } from '../ui/ds'\nimport { Note, Stack, coin } from './_helpers'\n\nconst meta = { title: 'Cards/P2P and orders' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Trading: S = {\n  name: 'P2P, orders, networks',\n  render: () => (\n    <Stack gap=\"gap-3\">\n      <Note used=\"P2P seller\"><SellerCard name=\"CryptoLukas\" rate=\"0.931 EUR\" limit=\"20 – 5,000 EUR\" stats=\"99.2% · 1,240 orders\" methods={['Revolut', 'Bank card']} /></Note>\n      <Note used=\"Open order\"><OrderCard icon={coin('BTC', 28)} pair=\"BTC/USDT\" type=\"Limit · Buy\" time=\"2026-11-04 14:09:31\" filled={0} rows={[['Amount', '0.000239 BTC'], ['Price', '100,952.49 USDT']]} /></Note>\n      <Note used=\"Network in Select a network\"><div className=\"rounded-[24px] bg-surface p-3\"><NetworkCard name=\"Tron (TRC20)\" conf={1} min=\"0.01 USDT\" arrival=\"1 min\" recommended /></div></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "cards-p2p-and-orders--trading",
+          "name": "P2P, orders, networks",
+          "snippet": "const Trading = () => (\n  <Stack gap=\"gap-3\">\n    <Note used=\"P2P seller\"><SellerCard name=\"CryptoLukas\" rate=\"0.931 EUR\" limit=\"20 – 5,000 EUR\" stats=\"99.2% · 1,240 orders\" methods={['Revolut', 'Bank card']} /></Note>\n    <Note used=\"Open order\"><OrderCard icon={coin('BTC', 28)} pair=\"BTC/USDT\" type=\"Limit · Buy\" time=\"2026-11-04 14:09:31\" filled={0} rows={[['Amount', '0.000239 BTC'], ['Price', '100,952.49 USDT']]} /></Note>\n    <Note used=\"Network in Select a network\"><div className=\"rounded-[24px] bg-surface p-3\"><NetworkCard name=\"Tron (TRC20)\" conf={1} min=\"0.01 USDT\" arrival=\"1 min\" recommended /></div></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { NetworkCard, OrderCard, SellerCard } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "cards-pair-row": {
+      "id": "cards-pair-row",
+      "path": "./src/stories/Cards.stories.tsx",
+      "name": "PairRow",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "cards-pair-row--playground",
+          "name": "Playground",
+          "snippet": "const Playground = (a) => <PairRow {...a} icon={coin(String(a.base))} />;"
+        },
+        {
+          "id": "cards-pair-row--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div className=\"divide-y divide-white/[.07] rounded-[24px] bg-surface px-4\">\n    <PairRow icon={coin('BTC')} base=\"BTC\" volume=\"1.24B\" price=\"100,965.00\" change={0.38} />\n    <PairRow icon={coin('SOL')} base=\"SOL\" volume=\"198.73M\" price=\"204.00\" change={-1.27} />\n    <PairRow icon={coin('CAT')} base=\"CAT\" volume=\"249.85K\" price=\"0.03512\" change={58.83} risk />\n    <PairRow icon={coin('ETH')} base=\"ETH\" volume=\"612.40M\" price=\"3,329.35\" change={0.92} showChange={false} />\n  </div>\n);"
+        },
+        {
+          "id": "cards-pair-row--starter-pair",
+          "name": "Selectable pair",
+          "snippet": "const StarterPair = () => {\n  const [sel, setSel] = useState<string[]>(['BTC', 'SOL'])\n  const t = (s: string) => setSel(sel.includes(s) ? sel.filter((x) => x !== s) : [...sel, s])\n  return (\n    <Stack gap=\"gap-2\">\n      <SelectPairRow icon={coin('BTC')} base=\"BTC\" price=\"100,965.0\" change={0.66} selected={sel.includes('BTC')} onToggle={() => t('BTC')} />\n      <SelectPairRow icon={coin('SOL')} base=\"SOL\" price=\"208.081\" change={1.06} selected={sel.includes('SOL')} onToggle={() => t('SOL')} />\n      <SelectPairRow icon={coin('0G')} base=\"0G\" price=\"3.842\" change={-0.16} risk selected={sel.includes('0G')} onToggle={() => t('0G')} />\n      <Button block className=\"mt-3\">Add {sel.length} to favorites</Button>\n    </Stack>\n  )\n};"
+        }
+      ],
+      "import": "import { Button, PairRow, SelectPairRow } from '../ui/ds';\nimport { Stack, coin } from './_helpers';"
+    },
+    "charts-candles": {
+      "id": "charts-candles",
+      "path": "./src/stories/Charts.stories.tsx",
+      "name": "Candles",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "charts-candles--playground",
+          "name": "Playground",
+          "snippet": "const Playground = (a) => <div className=\"rounded-[20px] bg-surface p-3\"><Candles {...a} /></div>;"
+        }
+      ],
+      "import": "import { Candles } from '../ui/ds';"
+    },
+    "charts-distribution": {
+      "id": "charts-distribution",
+      "path": "./src/stories/Distribution.stories.tsx",
+      "name": "Distribution",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/Distribution.stories.tsx: (4:0)\n> 4 | const meta = { title: 'Charts/Distribution' } satisfies Meta\n    | ^\n\n./src/stories/Distribution.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Donut, DONUT } from '../ui/ds'\n\nconst meta = { title: 'Charts/Distribution' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Distribution: S = {\n  render: () => (\n    <div className=\"flex items-center gap-5 rounded-[20px] bg-surface p-4\">\n      <Donut parts={[75.93, 24.07, 0.5, 0.5, 0.5]} />\n      <div className=\"flex-1 space-y-1 text-[11px]\">{['Spot account', 'Earn', 'Margin', 'Funding', 'Other'].map((l, i) => <div key={l} className=\"flex justify-between\"><span className=\"flex items-center gap-1.5 text-muted\"><span className=\"h-1.5 w-1.5 rounded-full\" style={{ background: DONUT[i] }} />{l}</span><span>{['75.93%', '24.07%', '‹0.01%', '‹0.01%', '‹0.01%'][i]}</span></div>)}</div>\n    </div>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "charts-distribution--distribution",
+          "name": "Distribution",
+          "snippet": "const Distribution = () => (\n  <div className=\"flex items-center gap-5 rounded-[20px] bg-surface p-4\">\n    <Donut parts={[75.93, 24.07, 0.5, 0.5, 0.5]} />\n    <div className=\"flex-1 space-y-1 text-[11px]\">{['Spot account', 'Earn', 'Margin', 'Funding', 'Other'].map((l, i) => <div key={l} className=\"flex justify-between\"><span className=\"flex items-center gap-1.5 text-muted\"><span className=\"h-1.5 w-1.5 rounded-full\" style={{ background: DONUT[i] }} />{l}</span><span>{['75.93%', '24.07%', '‹0.01%', '‹0.01%', '‹0.01%'][i]}</span></div>)}</div>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Donut } from '../ui/ds';"
+    },
+    "charts-flow-of-funds": {
+      "id": "charts-flow-of-funds",
+      "path": "./src/stories/FlowOfFunds.stories.tsx",
+      "name": "Flowoffunds",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/FlowOfFunds.stories.tsx: (5:0)\n> 5 | const meta = { title: 'Charts/Flow of funds' } satisfies Meta\n    | ^\n\n./src/stories/FlowOfFunds.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { FlowRings, NetFlowBars } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Charts/Flow of funds' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Flow: S = {\n  name: 'Flow of funds',\n  render: () => (\n    <Stack>\n      <Note used=\"One ring per order size: large outside, small inside\"><div className=\"flex justify-center rounded-[20px] bg-surface p-4\"><FlowRings rings={[{ buy: 46 }, { buy: 52 }, { buy: 51 }]} net=\"-108,740\" /></div></Note>\n      <Note used=\"Net flow of large orders, 5 days\"><div className=\"rounded-[20px] bg-surface p-3\"><NetFlowBars values={[-10502, -4481, -1593, -5339, -2730]} /></div></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "charts-flow-of-funds--flow",
+          "name": "Flow of funds",
+          "snippet": "const Flow = () => (\n  <Stack>\n    <Note used=\"One ring per order size: large outside, small inside\"><div className=\"flex justify-center rounded-[20px] bg-surface p-4\"><FlowRings rings={[{ buy: 46 }, { buy: 52 }, { buy: 51 }]} net=\"-108,740\" /></div></Note>\n    <Note used=\"Net flow of large orders, 5 days\"><div className=\"rounded-[20px] bg-surface p-3\"><NetFlowBars values={[-10502, -4481, -1593, -5339, -2730]} /></div></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { FlowRings, NetFlowBars } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "charts-line-and-area": {
+      "id": "charts-line-and-area",
+      "path": "./src/stories/LineAndArea.stories.tsx",
+      "name": "Lineandarea",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/LineAndArea.stories.tsx: (5:0)\n> 5 | const meta = { title: 'Charts/Line and area' } satisfies Meta\n    | ^\n\n./src/stories/LineAndArea.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { AreaChart, Sparkline } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Charts/Line and area' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Lines: S = {\n  name: 'Line and area',\n  render: () => (\n    <Stack>\n      <Note used=\"Balance over time on Assets\"><div className=\"rounded-[20px] bg-surface p-3\"><AreaChart seed=\"bal\" /></div></Note>\n      <Note used=\"Sparkline up and down\"><div className=\"flex gap-3\"><Sparkline seed=\"a\" up /><Sparkline seed=\"b\" up={false} /></div></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "charts-line-and-area--lines",
+          "name": "Line and area",
+          "snippet": "const Lines = () => (\n  <Stack>\n    <Note used=\"Balance over time on Assets\"><div className=\"rounded-[20px] bg-surface p-3\"><AreaChart seed=\"bal\" /></div></Note>\n    <Note used=\"Sparkline up and down\"><div className=\"flex gap-3\"><Sparkline seed=\"a\" up /><Sparkline seed=\"b\" up={false} /></div></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { AreaChart, Sparkline } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "charts-market-sentiment": {
+      "id": "charts-market-sentiment",
+      "path": "./src/stories/MarketSentiment.stories.tsx",
+      "name": "Marketsentiment",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/MarketSentiment.stories.tsx: (5:0)\n> 5 | const meta = { title: 'Charts/Market sentiment' } satisfies Meta\n    | ^\n\n./src/stories/MarketSentiment.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { BookRatio, Gauge, SplitBar } from '../ui/ds'\nimport { Note, Stack } from './_helpers'\n\nconst meta = { title: 'Charts/Market sentiment' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const Sentiment: S = {\n  name: 'Market sentiment',\n  render: () => (\n    <Stack>\n      <Note used=\"Fear & Greed index\"><div className=\"flex items-center justify-between rounded-[20px] bg-surface p-4\"><div className=\"max-w-[180px]\"><div className=\"text-[14px] font-medium\">Fear & Greed index</div><div className=\"mt-1 text-[11px] text-muted\">0 — extreme fear, 100 — extreme greed. Today buyers are more active than sellers.</div></div><Gauge value={62} /></div></Note>\n      <Note used=\"Distribution of price changes\"><SplitBar left={324} right={112} /></Note>\n      <Note used=\"Order book buy / sell pressure\"><BookRatio buy={55} /></Note>\n    </Stack>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "charts-market-sentiment--sentiment",
+          "name": "Market sentiment",
+          "snippet": "const Sentiment = () => (\n  <Stack>\n    <Note used=\"Fear & Greed index\"><div className=\"flex items-center justify-between rounded-[20px] bg-surface p-4\"><div className=\"max-w-[180px]\"><div className=\"text-[14px] font-medium\">Fear & Greed index</div><div className=\"mt-1 text-[11px] text-muted\">0 — extreme fear, 100 — extreme greed. Today buyers are more active than sellers.</div></div><Gauge value={62} /></div></Note>\n    <Note used=\"Distribution of price changes\"><SplitBar left={324} right={112} /></Note>\n    <Note used=\"Order book buy / sell pressure\"><BookRatio buy={55} /></Note>\n  </Stack>\n);"
+        }
+      ],
+      "import": "import { BookRatio, Gauge, SplitBar } from '../ui/ds';\nimport { Note, Stack } from './_helpers';"
+    },
+    "overlays-bottom-sheet": {
+      "id": "overlays-bottom-sheet",
+      "path": "./src/stories/BottomSheet.stories.tsx",
+      "name": "Bottomsheet",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/stories/BottomSheet.stories.tsx: (4:0)\n> 4 | const meta = { title: 'Overlays/Bottom sheet' } satisfies Meta\n    | ^\n\n./src/stories/BottomSheet.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Button, DetailRows } from '../ui/ds'\n\nconst meta = { title: 'Overlays/Bottom sheet' } satisfies Meta\nexport default meta\ntype S = StoryObj<typeof meta>\n\nexport const ConfirmSheet: S = {\n  name: 'Bottom sheet',\n  parameters: { docs: { description: { story: 'Shown here without the dimmed screen behind it. Confirmation of an order or a conversion.' } } },\n  render: () => (\n    <div className=\"rounded-t-[28px] bg-surface px-5 pt-3 pb-6\">\n      <div className=\"mx-auto mb-3 h-1 w-10 rounded-full bg-line\" />\n      <div className=\"mb-4 text-[20px] font-semibold\">Confirm order</div>\n      <DetailRows className=\"!bg-elevated\" rows={[{ k: 'Pair', v: 'BTC/USDT' }, { k: 'Side', v: 'Buy', tone: 'lime' }, { k: 'Type', v: 'Limit' }, { k: 'Total', v: '≈ 24.13 USDT' }]} />\n      <Button block className=\"mt-4\">Confirm buy</Button>\n    </div>\n  ),\n}\n"
+      },
+      "stories": [
+        {
+          "id": "overlays-bottom-sheet--confirm-sheet",
+          "name": "Bottom sheet",
+          "snippet": "const ConfirmSheet = () => (\n  <div className=\"rounded-t-[28px] bg-surface px-5 pt-3 pb-6\">\n    <div className=\"mx-auto mb-3 h-1 w-10 rounded-full bg-line\" />\n    <div className=\"mb-4 text-[20px] font-semibold\">Confirm order</div>\n    <DetailRows className=\"!bg-elevated\" rows={[{ k: 'Pair', v: 'BTC/USDT' }, { k: 'Side', v: 'Buy', tone: 'lime' }, { k: 'Type', v: 'Limit' }, { k: 'Total', v: '≈ 24.13 USDT' }]} />\n    <Button block className=\"mt-4\">Confirm buy</Button>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, DetailRows } from '../ui/ds';"
+    },
+    "overlays-first-time-tip": {
+      "id": "overlays-first-time-tip",
       "path": "./src/stories/Overlays.stories.tsx",
       "name": "Tip",
       "jsDocTags": {},
@@ -136,48 +800,21 @@
       },
       "stories": [
         {
-          "id": "components-overlays--first-time-tip",
-          "name": "First Time Tip",
-          "snippet": "const FirstTimeTip = () => (\n  <Tip\n    step=\"Tip 1 of 3\"\n    title=\"Market order\"\n    onNext={() => {}}\n    onSkip={() => {}}\n  >\n    Buys right now at the best available price. You see roughly how much you’ll pay before you tap Buy.\n  </Tip>\n);"
+          "id": "overlays-first-time-tip--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Tip step=\"Tip 1 of 3\" title=\"Limit price\" next=\"Next\" pointer=\"top\">\n    The price you’re willing to pay. Your order fills only when the market reaches it. Tap BBO to use the best current price.\n  </Tip>\n);"
         },
         {
-          "id": "components-overlays--lock-warning",
-          "name": "Lock Warning",
-          "snippet": "const LockWarning = () => (\n  <Tip\n    step=\"First stake\"\n    title=\"Your SOL will be locked\"\n    onNext={() => {}}\n    next=\"Got it\"\n  >\n    While staked and for ~2 days after you unstake, you can’t sell or send it.\n  </Tip>\n);"
-        },
-        {
-          "id": "components-overlays--bottom-sheet",
-          "name": "Bottom Sheet",
-          "snippet": "const BottomSheet = () => {\n  const [open, setOpen] = useState(true)\n  return (\n    <div className=\"relative h-[520px] overflow-hidden rounded-[28px] bg-bg\">\n      <div className=\"p-4\"><Button block onClick={() => setOpen(true)}>Open sheet</Button></div>\n      <Sheet open={open} onClose={() => setOpen(false)} title=\"Select a network\">\n        <div className=\"rounded-2xl bg-elevated p-4 text-[14px]\"><b>Tron (TRC20)</b> <span className=\"rounded bg-lime px-1.5 text-[10px] font-bold text-bg\">Recommended</span><div className=\"mt-2 text-[12px] text-muted\">Min. deposit &gt; 0.01 USDT · ≈ 1 min</div></div>\n      </Sheet>\n    </div>\n  )\n};"
-        },
-        {
-          "id": "components-overlays--navigation-tab-bar",
-          "name": "Navigation Tab Bar",
-          "snippet": "const NavigationTabBar = () => {\n  const [t, setT] = useState<'home' | 'markets' | 'trade' | 'earn' | 'assets'>('home')\n  return <div className=\"relative h-28 rounded-[28px] bg-bg\"><TabBar active={t} onChange={setT} /></div>\n};"
+          "id": "overlays-first-time-tip--kinds",
+          "name": "Kinds",
+          "snippet": "const Kinds = () => (\n  <Stack>\n    <Note used=\"Series of tips in demo mode: Skip tips + Next\"><Tip step=\"Tip 1 of 3\" title=\"Limit price\" onSkip={() => {}} onNext={() => {}} pointer=\"top\">The price you’re willing to pay. Your order fills only when the market reaches it.</Tip></Note>\n    <Note used=\"Single warning: Got it\"><Tip step=\"First stake\" title=\"Your SOL will be locked\" next=\"Got it\" onNext={() => {}} pointer=\"top\">While staked and for ~2 days after you unstake, you can’t sell or send it.</Tip></Note>\n  </Stack>\n);"
         }
       ],
-      "import": "import { Button, Sheet, TabBar, Tip } from '../ui';"
-    },
-    "foundations-tokens": {
-      "id": "foundations-tokens",
-      "path": "./src/stories/Tokens.stories.tsx",
-      "name": "Tokens",
-      "jsDocTags": {},
-      "error": {
-        "name": "No component import found",
-        "message": "No component file found for the \"Tokens\" component.\nsrc/stories/Tokens.stories.tsx: (24:0)\n> 24 | const meta = { title: 'Foundations/Tokens', component: Tokens } satisfies Meta<typeof Tokens>\n     | ^\n\n./src/stories/Tokens.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst COLORS = [\n  ['Background', '#0C1020'], ['Surface', '#19203B'], ['Elevated', '#212C4D'], ['Brand lime', '#D5F24D'],\n  ['Price up', '#A0DE28'], ['Price down', '#F86832'], ['Ink', '#EEF2FF'], ['Muted', '#A9B3D1'],\n]\nfunction Tokens() {\n  return (\n    <div className=\"space-y-6\">\n      <div className=\"grid grid-cols-2 gap-3\">\n        {COLORS.map(([n, h]) => (\n          <div key={n} className=\"overflow-hidden rounded-2xl bg-surface\"><div className=\"h-16\" style={{ background: h }} /><div className=\"p-3 text-[13px]\"><div className=\"font-semibold\">{n}</div><div className=\"text-muted\">{h}</div></div></div>\n        ))}\n      </div>\n      <div className=\"space-y-1\">\n        <div className=\"text-[40px] leading-none font-bold\">13,453 $</div>\n        <div className=\"text-[26px] font-semibold\">Welcome to Bitlime</div>\n        <div className=\"text-[16px] font-semibold\">Your first steps</div>\n        <div className=\"text-[14px] text-muted\">Manrope · one font for everything</div>\n      </div>\n    </div>\n  )\n}\nconst meta = { title: 'Foundations/Tokens', component: Tokens } satisfies Meta<typeof Tokens>\nexport default meta\nexport const ColorsAndType: StoryObj<typeof meta> = {}\n"
-      },
-      "stories": [
-        {
-          "id": "foundations-tokens--colors-and-type",
-          "name": "Colors And Type",
-          "snippet": "const ColorsAndType = () => <Tokens />;"
-        }
-      ]
+      "import": "import { Note, Stack } from './_helpers';\nimport { Tip } from '../ui/ds';"
     }
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 196
+    "durationMs": 318
   }
 }

@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-0DlLROT5.js";import{C as n,_ as r,m as i,t as a}from"./ds-BkaUrFgc.js";import{a as o,i as s,r as c,t as l}from"./_helpers-CQjE-2S-.js";var u,d,f,p;function m(){return(m=e((()=>{a(),o(),u=t(),d={title:`Cards/P2P and orders`},f={name:`P2P, orders, networks`,render:()=>u.jsxs(c,{gap:`gap-3`,children:[u.jsx(l,{used:`P2P seller`,children:u.jsx(n,{name:`CryptoLukas`,rate:`0.931 EUR`,limit:`20 – 5,000 EUR`,stats:`99.2% · 1,240 orders`,methods:[`Revolut`,`Bank card`]})}),u.jsx(l,{used:`Open order`,children:u.jsx(r,{icon:s(`BTC`,28),pair:`BTC/USDT`,type:`Limit · Buy`,time:`2026-11-04 14:09:31`,filled:0,rows:[[`Amount`,`0.000239 BTC`],[`Price`,`100,952.49 USDT`]]})}),u.jsx(l,{used:`Network in Select a network`,children:u.jsx(`div`,{className:`rounded-[24px] bg-surface p-3`,children:u.jsx(i,{name:`Tron (TRC20)`,conf:1,min:`0.01 USDT`,arrival:`1 min`,recommended:!0})})})]})},p=[`Trading`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  name: 'P2P, orders, networks',
+  render: () => (
+    <Stack gap="gap-3">
+      <Note used="P2P seller"><SellerCard name="CryptoLukas" rate="0.931 EUR" limit="20 – 5,000 EUR" stats="99.2% · 1,240 orders" methods={['Revolut', 'Bank card']} /></Note>
+      <Note used="Open order"><OrderCard icon={coin('BTC', 28)} pair="BTC/USDT" type="Limit · Buy" time="2026-11-04 14:09:31" filled={0} rows={[['Amount', '0.000239 BTC'], ['Price', '100,952.49 USDT']]} /></Note>
+      <Note used="Network in Select a network"><div className="rounded-[24px] bg-surface p-3"><NetworkCard name="Tron (TRC20)" conf={1} min="0.01 USDT" arrival="1 min" recommended /></div></Note>
+    </Stack>
+  ),
+}`,...f.parameters?.docs?.source}}}})))()}m();export{f as Trading,p as __namedExportsOrder,d as default};

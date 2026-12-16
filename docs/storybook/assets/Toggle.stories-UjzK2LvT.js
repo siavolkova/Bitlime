@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-0DlLROT5.js";import{t as n}from"./react-D_lY8FQD.js";import{J as r,t as i}from"./ds-BkaUrFgc.js";import{a,n as o,r as s}from"./_helpers-CQjE-2S-.js";var c,l,u,d,f;function p(){return(p=e((()=>{c=n(),i(),a(),l=t(),u={title:`Selection/Toggle`},d={name:`Toggle`,render:()=>{let[e,t]=c.useState(!0),[n,i]=c.useState(!1);return l.jsxs(s,{gap:`gap-3`,children:[l.jsxs(o,{children:[l.jsx(r,{on:e,onChange:t,label:`Auto-compound`}),l.jsx(`span`,{className:`text-[13px]`,children:`Auto-compound · on`})]}),l.jsxs(o,{children:[l.jsx(r,{on:n,onChange:i,label:`Hide account`}),l.jsx(`span`,{className:`text-[13px]`,children:`Hide account · off`})]})]})}},f=[`Switch`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  name: 'Toggle',
+  render: () => {
+    const [a, setA] = useState(true), [b, setB] = useState(false)
+    return <Stack gap="gap-3"><Row><Toggle on={a} onChange={setA} label="Auto-compound" /><span className="text-[13px]">Auto-compound · on</span></Row><Row><Toggle on={b} onChange={setB} label="Hide account" /><span className="text-[13px]">Hide account · off</span></Row></Stack>
+  },
+}`,...d.parameters?.docs?.source}}}})))()}p();export{d as Switch,f as __namedExportsOrder,u as default};

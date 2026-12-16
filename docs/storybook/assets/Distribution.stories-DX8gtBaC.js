@@ -1,0 +1,8 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-0DlLROT5.js";import{k as n,t as r,u as i}from"./ds-BkaUrFgc.js";var a,o,s,c;function l(){return(l=e((()=>{r(),a=t(),o={title:`Charts/Distribution`},s={render:()=>a.jsxs(`div`,{className:`flex items-center gap-5 rounded-[20px] bg-surface p-4`,children:[a.jsx(n,{parts:[75.93,24.07,.5,.5,.5]}),a.jsx(`div`,{className:`flex-1 space-y-1 text-[11px]`,children:[`Spot account`,`Earn`,`Margin`,`Funding`,`Other`].map((e,t)=>a.jsxs(`div`,{className:`flex justify-between`,children:[a.jsxs(`span`,{className:`flex items-center gap-1.5 text-muted`,children:[a.jsx(`span`,{className:`h-1.5 w-1.5 rounded-full`,style:{background:i[t]}}),e]}),a.jsx(`span`,{children:[`75.93%`,`24.07%`,`‹0.01%`,`‹0.01%`,`‹0.01%`][t]})]},e))})]})},c=[`Distribution`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <div className="flex items-center gap-5 rounded-[20px] bg-surface p-4">
+      <Donut parts={[75.93, 24.07, 0.5, 0.5, 0.5]} />
+      <div className="flex-1 space-y-1 text-[11px]">{['Spot account', 'Earn', 'Margin', 'Funding', 'Other'].map((l, i) => <div key={l} className="flex justify-between"><span className="flex items-center gap-1.5 text-muted"><span className="h-1.5 w-1.5 rounded-full" style={{ background: DONUT[i] }} />{l}</span><span>{['75.93%', '24.07%', '‹0.01%', '‹0.01%', '‹0.01%'][i]}</span></div>)}</div>
+    </div>
+  ),
+}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Distribution,c as __namedExportsOrder,o as default};
