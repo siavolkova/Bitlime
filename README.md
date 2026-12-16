@@ -2,7 +2,7 @@
 
 **Easy to start. Nothing left out.** An interactive prototype of a crypto app for first-time investors: from the first screen to the first trade.
 
-**Live prototype:** [neurotesa.github.io/Bitlime](https://neurotesa.github.io/Bitlime/) · **Storybook:** [neurotesa.github.io/Bitlime/storybook](https://neurotesa.github.io/Bitlime/storybook/) · **Case study:** [Bitlime in the portfolio](https://designportfoliov2-pink.vercel.app/bitlime.html)
+**Live prototype:** [siavolkova.github.io/Bitlime](https://siavolkova.github.io/Bitlime/) · **Storybook:** [siavolkova.github.io/Bitlime/storybook](https://siavolkova.github.io/Bitlime/storybook/) · **Case study:** [Bitlime in the portfolio](https://designportfoliov2-pink.vercel.app/bitlime.html)
 
 <p>
   <img src="media/guest.png" width="200" alt="Account preview with a locked balance before sign-up">
