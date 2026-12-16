@@ -1,0 +1,35 @@
+{
+  "name": "bitlime",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o docs/storybook --quiet",
+    "build:all": "tsc -b && vite build && storybook build -o docs/storybook --quiet && touch docs/.nojekyll"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-react": "^1.93.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^11.0.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "storybook": "^11.0.7",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}

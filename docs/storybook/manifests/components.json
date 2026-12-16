@@ -1,0 +1,183 @@
+{
+  "v": 0,
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/stories/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Button variant=\"primary\" size=\"lg\" block>\n    Registration\n  </Button>\n);"
+        },
+        {
+          "id": "components-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <Button variant=\"secondary\" size=\"lg\" block>\n    Back to Main\n  </Button>\n);"
+        },
+        {
+          "id": "components-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\" size=\"lg\" block>Skip tips</Button>;"
+        },
+        {
+          "id": "components-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button variant=\"primary\" size=\"md\" block>\n    <><Plus size={16} />Deposit</>\n  </Button>\n);"
+        },
+        {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Button variant=\"primary\" size=\"lg\" block disabled>\n    Continue\n  </Button>\n);"
+        }
+      ],
+      "import": "import { Button } from '../ui';\nimport { Plus } from 'lucide-react';"
+    },
+    "components-inputs": {
+      "id": "components-inputs",
+      "path": "./src/stories/Inputs.stories.tsx",
+      "name": "Field",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-inputs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field label=\"Email\" placeholder=\"name@example.com\" />;"
+        },
+        {
+          "id": "components-inputs--filled",
+          "name": "Filled",
+          "snippet": "const Filled = () => <Field label=\"Email\" defaultValue=\"alex@example.com\" />;"
+        },
+        {
+          "id": "components-inputs--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <Field\n    label=\"Email\"\n    defaultValue=\"alex@example\"\n    error=\"This doesn’t look like an email. Check for typos\"\n  />\n);"
+        },
+        {
+          "id": "components-inputs--with-suffix",
+          "name": "With Suffix",
+          "snippet": "const WithSuffix = () => (\n  <Field\n    label=\"Amount\"\n    defaultValue=\"100\"\n    suffix=\"USDT\"\n    hint=\"Available: 500.00 USDT\"\n  />\n);"
+        },
+        {
+          "id": "components-inputs--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field label=\"Email\" defaultValue=\"alex@example.com\" disabled />\n);"
+        },
+        {
+          "id": "components-inputs--segmented-control",
+          "name": "Segmented Control",
+          "snippet": "const SegmentedControl = () => {\n  const [v, setV] = useState<'buy' | 'sell'>('buy')\n  return <Segmented value={v} onChange={setV} options={[{ v: 'buy', label: 'Buy' }, { v: 'sell', label: 'Sell' }]} />\n};"
+        },
+        {
+          "id": "components-inputs--filter-chips",
+          "name": "Filter Chips",
+          "snippet": "const FilterChips = () => {\n  const [v, setV] = useState<'All' | 'Layer 1' | 'Solana' | 'Meme' | 'AI'>('All')\n  return <Chips value={v} onChange={setV} options={['All', 'Layer 1', 'Solana', 'Meme', 'AI']} />\n};"
+        }
+      ],
+      "import": "import { Chips, Field, Segmented } from '../ui';"
+    },
+    "components-market-data": {
+      "id": "components-market-data",
+      "path": "./src/stories/Market.stories.tsx",
+      "name": "Change",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-market-data--price-change",
+          "name": "Price Change",
+          "snippet": "const PriceChange = () => <Change v={2.18} solid />;"
+        },
+        {
+          "id": "components-market-data--price-change-down",
+          "name": "Price Change Down",
+          "snippet": "const PriceChangeDown = () => <Change v={-1.27} solid />;"
+        },
+        {
+          "id": "components-market-data--pair-row",
+          "name": "Pair Row",
+          "snippet": "const PairRow = () => (\n  <Card className=\"divide-y divide-line/70 px-3\">\n    {COINS.slice(0, 4).concat(COINS.filter((c) => c.risk)).map((c) => (\n      <div key={c.sym} className=\"flex items-center gap-3 py-3\">\n        <CoinIcon sym={c.sym} color={c.color} />\n        <div className=\"flex-1\"><div className=\"flex items-center gap-1.5 font-semibold\">{c.sym}<span className=\"text-[12px] font-normal text-faint\">/ USDT</span>{c.risk && <RiskBadge />}</div><div className=\"text-[12px] text-faint\">Vol {c.vol} USDT</div></div>\n        <Sparkline seed={c.sym} up={c.change >= 0} w={56} h={24} />\n        <div className=\"w-[88px] text-right\"><div className=\"tnum font-semibold\">{fmtPrice(c.price)}</div><Change v={c.change} solid /></div>\n      </div>\n    ))}\n  </Card>\n);"
+        },
+        {
+          "id": "components-market-data--starter-pair-selection",
+          "name": "Starter Pair Selection",
+          "snippet": "const StarterPairSelection = () => (\n  <div className=\"space-y-2\">\n    {['BTC', 'ETH'].map((s, i) => { const c = COINS.find((x) => x.sym === s)!; return (\n      <div key={s} className={`flex items-center gap-3 rounded-2xl p-3 ${i === 0 ? 'bg-elevated ring-1 ring-lime/40' : 'bg-surface'}`}><CoinIcon sym={s} color={c.color} size={34} /><span className=\"flex-1 font-semibold\">{s}</span><CheckCircle on={i === 0} /></div>\n    ) })}\n  </div>\n);"
+        },
+        {
+          "id": "components-market-data--candle-chart",
+          "name": "Candle Chart",
+          "snippet": "const CandleChart = () => <Card className=\"p-2\"><Candles seed=\"BTC1h\" /></Card>;"
+        }
+      ],
+      "import": "import { Candles, Card, Change, CheckCircle, CoinIcon, RiskBadge, Sparkline } from '../ui';"
+    },
+    "components-overlays": {
+      "id": "components-overlays",
+      "path": "./src/stories/Overlays.stories.tsx",
+      "name": "Tip",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-overlays--first-time-tip",
+          "name": "First Time Tip",
+          "snippet": "const FirstTimeTip = () => (\n  <Tip\n    step=\"Tip 1 of 3\"\n    title=\"Market order\"\n    onNext={() => {}}\n    onSkip={() => {}}\n  >\n    Buys right now at the best available price. You see roughly how much you’ll pay before you tap Buy.\n  </Tip>\n);"
+        },
+        {
+          "id": "components-overlays--lock-warning",
+          "name": "Lock Warning",
+          "snippet": "const LockWarning = () => (\n  <Tip\n    step=\"First stake\"\n    title=\"Your SOL will be locked\"\n    onNext={() => {}}\n    next=\"Got it\"\n  >\n    While staked and for ~2 days after you unstake, you can’t sell or send it.\n  </Tip>\n);"
+        },
+        {
+          "id": "components-overlays--bottom-sheet",
+          "name": "Bottom Sheet",
+          "snippet": "const BottomSheet = () => {\n  const [open, setOpen] = useState(true)\n  return (\n    <div className=\"relative h-[520px] overflow-hidden rounded-[28px] bg-bg\">\n      <div className=\"p-4\"><Button block onClick={() => setOpen(true)}>Open sheet</Button></div>\n      <Sheet open={open} onClose={() => setOpen(false)} title=\"Select a network\">\n        <div className=\"rounded-2xl bg-elevated p-4 text-[14px]\"><b>Tron (TRC20)</b> <span className=\"rounded bg-lime px-1.5 text-[10px] font-bold text-bg\">Recommended</span><div className=\"mt-2 text-[12px] text-muted\">Min. deposit &gt; 0.01 USDT · ≈ 1 min</div></div>\n      </Sheet>\n    </div>\n  )\n};"
+        },
+        {
+          "id": "components-overlays--navigation-tab-bar",
+          "name": "Navigation Tab Bar",
+          "snippet": "const NavigationTabBar = () => {\n  const [t, setT] = useState<'home' | 'markets' | 'trade' | 'earn' | 'assets'>('home')\n  return <div className=\"relative h-28 rounded-[28px] bg-bg\"><TabBar active={t} onChange={setT} /></div>\n};"
+        }
+      ],
+      "import": "import { Button, Sheet, TabBar, Tip } from '../ui';"
+    },
+    "foundations-tokens": {
+      "id": "foundations-tokens",
+      "path": "./src/stories/Tokens.stories.tsx",
+      "name": "Tokens",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Tokens\" component.\nsrc/stories/Tokens.stories.tsx: (24:0)\n> 24 | const meta = { title: 'Foundations/Tokens', component: Tokens } satisfies Meta<typeof Tokens>\n     | ^\n\n./src/stories/Tokens.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst COLORS = [\n  ['Background', '#0C1020'], ['Surface', '#19203B'], ['Elevated', '#212C4D'], ['Brand lime', '#D5F24D'],\n  ['Price up', '#A0DE28'], ['Price down', '#F86832'], ['Ink', '#EEF2FF'], ['Muted', '#A9B3D1'],\n]\nfunction Tokens() {\n  return (\n    <div className=\"space-y-6\">\n      <div className=\"grid grid-cols-2 gap-3\">\n        {COLORS.map(([n, h]) => (\n          <div key={n} className=\"overflow-hidden rounded-2xl bg-surface\"><div className=\"h-16\" style={{ background: h }} /><div className=\"p-3 text-[13px]\"><div className=\"font-semibold\">{n}</div><div className=\"text-muted\">{h}</div></div></div>\n        ))}\n      </div>\n      <div className=\"space-y-1\">\n        <div className=\"text-[40px] leading-none font-bold\">13,453 $</div>\n        <div className=\"text-[26px] font-semibold\">Welcome to Bitlime</div>\n        <div className=\"text-[16px] font-semibold\">Your first steps</div>\n        <div className=\"text-[14px] text-muted\">Manrope · one font for everything</div>\n      </div>\n    </div>\n  )\n}\nconst meta = { title: 'Foundations/Tokens', component: Tokens } satisfies Meta<typeof Tokens>\nexport default meta\nexport const ColorsAndType: StoryObj<typeof meta> = {}\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-tokens--colors-and-type",
+          "name": "Colors And Type",
+          "snippet": "const ColorsAndType = () => <Tokens />;"
+        }
+      ]
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 111
+  }
+}
