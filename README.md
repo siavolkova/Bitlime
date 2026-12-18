@@ -2,7 +2,7 @@
 
 **Easy to start. Nothing left out.** An interactive prototype of a crypto app for first-time investors: from the first screen to the first trade.
 
-**Live prototype:** [siavolkova.github.io/Bitlime](https://siavolkova.github.io/Bitlime/) · **Storybook:** [siavolkova.github.io/Bitlime/storybook](https://siavolkova.github.io/Bitlime/storybook/) · **Case study:** [Bitlime in the portfolio](https://designportfoliov2-pink.vercel.app/bitlime.html)
+**Live prototype:** [siavolkova.github.io/Bitlime](https://siavolkova.github.io/Bitlime/) · **Storybook:** in progress · **Case study:** [Bitlime in the portfolio](https://designportfoliov2-pink.vercel.app/bitlime.html)
 
 <p>
   <img src="media/guest.png" width="200" alt="Account preview with a locked balance before sign-up">
@@ -39,7 +39,7 @@ Tokens come from the Figma file and live in [`src/styles.css`](src/styles.css):
 
 One font (Manrope), one icon set (Lucide). The brand lime never means profit or loss: price colours are separate.
 
-Components are in [`src/ui`](src/ui/index.tsx) and documented in Storybook with their states: buttons (primary, secondary, ghost, disabled), inputs (default, filled, error, disabled), segmented controls and filter chips, pair rows with risk badges, first-time tips, bottom sheet, the floating tab bar and the candle chart.
+Components are in [`src/ui`](src/ui/index.tsx). A Storybook for them is in progress: the components are being set up in Figma first.
 
 ## Stack
 

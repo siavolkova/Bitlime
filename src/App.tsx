@@ -83,7 +83,7 @@ function Guide() {
       <button onClick={() => d({ t: 'restart' })} className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-muted hover:text-ink"><RotateCcw size={14} />Start over</button>
       <div className="mt-8 flex flex-wrap gap-2 text-[13px] font-semibold">
         <a className="rounded-full bg-surface px-4 py-2 hover:bg-elevated" href="https://designportfoliov2-pink.vercel.app/bitlime.html">Case study</a>
-        <a className="rounded-full bg-surface px-4 py-2 hover:bg-elevated" href="./storybook/">Storybook</a>
+        <SoonPill />
         <a className="rounded-full bg-surface px-4 py-2 hover:bg-elevated" href="https://github.com/siavolkova/Bitlime">GitHub</a>
       </div>
       <p className="mt-6 text-[12px] text-faint">Demo data only. Nothing you enter leaves the browser.</p>
@@ -115,4 +115,10 @@ export default function App() {
       </div>
     </StoreProvider>
   )
+}
+
+/* Storybook is being redone: the pill says "In progress" on tap */
+function SoonPill() {
+  const [on, setOn] = useState(false)
+  return <button type="button" onClick={() => { setOn(true); setTimeout(() => setOn(false), 1800) }} className="rounded-full bg-surface px-4 py-2 hover:bg-elevated">{on ? 'In progress' : 'Storybook'}</button>
 }
