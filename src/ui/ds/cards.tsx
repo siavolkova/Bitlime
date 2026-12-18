@@ -160,7 +160,7 @@ export function NewsCard({ img, title, onClick }: { img: string; title: string; 
   return (
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 rounded-[20px] bg-surface p-2.5 text-left transition active:opacity-80">
       <img src={img} alt="" className="h-[62px] w-[62px] shrink-0 rounded-[12px] object-cover" />
-      <span className="min-w-0"><span className="line-clamp-2 block text-[14px] leading-snug">{title}</span><span className="mt-0.5 block text-[11px] text-muted">More details →</span></span>
+      <span className="min-w-0"><span className="line-clamp-2 block text-[14px] leading-snug">{title}</span><span className="mt-0.5 block text-[11px] text-muted"><span className="inline-flex items-center gap-0.5">More details<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg></span></span></span>
     </button>
   )
 }

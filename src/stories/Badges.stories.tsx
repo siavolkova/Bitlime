@@ -29,7 +29,7 @@ export const Tones: S = {
 export const LessonStatus: S = {
   name: 'Start → Done',
   parameters: { docs: { description: { story: 'The same slot on a lesson card switches from Start to Done.' } } },
-  render: () => <Row><span className="text-[12px] text-muted">4 min</span><Badge tone="lime">Start</Badge><span className="mx-3 text-faint">→</span><span className="text-[12px] text-muted">2 min</span><Badge>Done</Badge></Row>,
+  render: () => <Row><span className="text-[12px] text-muted">4 min</span><Badge tone="lime">Start</Badge><span className="mx-3 text-faint"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style={{display:"block"}}><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="text-[12px] text-muted">2 min</span><Badge>Done</Badge></Row>,
 }
 
 export const Status: S = {
